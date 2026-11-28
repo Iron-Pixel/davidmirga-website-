@@ -1,150 +1,122 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/editorial.css';
 ---
 
 <BaseLayout pageTitle="Über mich" description="Vom Maurer zum KI-Buchautor. David Mirgas Weg zur digitalen Praxis.">
-
-  <section class="py-16 md:py-24 bg-brand-navy">
-    <div class="container max-w-4xl px-6 mx-auto text-center text-white">
-
-      <p class="text-brand-red font-semibold tracking-widest uppercase text-sm mb-4">David Mirga · Wien</p>
-
-      <h1 class="text-4xl md:text-6xl font-heading font-black tracking-tight mb-6 leading-tight">
-        Nicht der typische<br/>
-        <span class="text-brand-red">Tech-Nerd.</span>
-      </h1>
-
-      <p class="text-lg md:text-xl text-white/70 leading-relaxed max-w-2xl mx-auto mb-10">
+  <section class="editorial-wrap editorial-hero editorial-about" aria-labelledby="about-title">
+    <div class="editorial-copy">
+      <p class="editorial-label">David Mirga · Wien</p>
+      <h1 id="about-title" class="editorial-title">Nicht der typische <em>Tech-Nerd.</em></h1>
+      <p class="editorial-lead">
         Ich komme nicht aus dem Silicon Valley. Ich habe Maurer gelernt, Unternehmen aufgebaut und bin zum KI-Buchautor geworden —
-        weil ich verstanden habe, dass Technologie nur eines tun muss: <strong class="text-white font-semibold">Funktionieren. Ohne Ausreden.</strong>
+        weil ich verstanden habe, dass Technologie nur eines tun muss: <strong>Funktionieren. Ohne Ausreden.</strong>
       </p>
+      <ul class="editorial-credentials" aria-label="Erfahrung">
+        <li>4 Fachbücher</li>
+        <li>30+ KI-Projekte</li>
+        <li>Dipl. KI-Manager</li>
+        <li class="editorial-credentials-role">Ehrenamtliches Vorstandsmitglied beim Center for AI and Ethics (Europe)</li>
+      </ul>
+    </div>
 
-      <!-- Credential Pills -->
-      <div class="flex flex-wrap justify-center gap-3">
-        <span class="px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-sm font-medium text-white/90 backdrop-blur-sm">
-          📚 4 Fachbücher
-        </span>
-        <span class="px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-sm font-medium text-white/90 backdrop-blur-sm">
-          🛠️ 30+ KI-Projekte
-        </span>
-        <span class="px-4 py-1.5 bg-white/10 border border-white/20 rounded-full text-sm font-medium text-white/90 backdrop-blur-sm">
-          ✍️ Dipl. KI-Manager
-        </span>
-      </div>
+    <img
+      class="editorial-portrait"
+      src="/images/David Mirga, KI-Manager und Buchautor, im Business-Casual-Look mit verschränkten Armen.jpg"
+      alt="David Mirga, KI-Manager und Buchautor"
+      width="526"
+      height="789"
+      fetchpriority="high"
+    />
+  </section>
 
+  <section class="editorial-band">
+    <div class="editorial-wrap editorial-bio">
+      <p>
+        Ich bin David Mirga, diplomierter KI-Manager aus Wien und Autor von vier Fachbüchern, darunter
+        <a href="https://kilexikon.com/" target="_blank" rel="noopener noreferrer" class="editorial-link">das erste große deutschsprachige KI-Lexikon <span aria-hidden="true">↗</span></a>.
+        Ich weiß, wie sich echte Arbeit anfühlt. Funktionierende Prozesse schaffen gewinnbringende Ergebnisse.
+      </p>
+      <p>
+        Wenn du jemanden suchst, der in akademischen Schachtelsätzen erklärt, was schon wieder mal der nächste KI-Hype ist und wie die Welt funktionieren sollte, bist du hier falsch.
+      </p>
     </div>
   </section>
 
-  <section class="py-16 md:py-20 bg-brand-light">
-    <div class="container max-w-4xl px-6 mx-auto">
-
-      <!-- Bio + Foto -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mb-6">
-        <div class="flex flex-col md:flex-row">
-
-          <div class="w-full md:w-64 flex-shrink-0">
-            <div class="h-96 md:h-full w-full overflow-hidden">
-              <img
-                src="/images/David Mirga, KI-Manager und Buchautor, im Business-Casual-Look mit verschränkten Armen.jpg"
-                alt="David Mirga, KI-Manager und Buchautor"
-                class="w-full h-full object-cover"
-                style="object-position: center 10%;"
-              />
-            </div>
-          </div>
-
-          <div class="flex-1 p-8 md:p-10 flex flex-col justify-center">
-            <p class="text-slate-800 text-lg leading-relaxed mb-5">
-              Ich bin David Mirga, diplomierter KI-Manager aus Wien und Autor von vier Fachbüchern, darunter
-              <a href="https://kilexikon.com/" target="_blank" rel="noopener noreferrer" class="text-brand-red font-bold hover:underline underline-offset-2">das erste große deutschsprachige KI-Lexikon</a>.
-              Ich weiß, wie sich echte Arbeit anfühlt. Funktionierende Prozesse schaffen gewinnbringende Ergebnisse.
-            </p>
-            <p class="text-slate-600 leading-relaxed">
-              Wenn du jemanden suchst, der in akademischen Schachtelsätzen erklärt, was schon wieder mal der nächste KI-Hype ist und wie die Welt funktionieren sollte, bist du hier falsch.
-            </p>
-          </div>
-
+  <section class="editorial-wrap editorial-section editorial-publications" aria-labelledby="books-title">
+    <h2 id="books-title" class="editorial-heading">Veröffentlichungen</h2>
+    <ul class="editorial-publication-grid" role="list" data-publications>
+      <li class="editorial-book">
+        <div class="editorial-book-cover">
+          <img src="/ruhepuls/buch-digitales-recruiting.webp" alt="" width="419" height="550" loading="lazy" decoding="async" />
         </div>
-      </div>
-
-      <!-- BÜCHER – Social Proof -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 md:p-10 mb-6">
-
-        <div class="flex items-center gap-3 mb-8">
-          <div class="h-px flex-1 bg-slate-100"></div>
-          <h2 class="text-xs font-bold tracking-widest uppercase text-slate-400">Veröffentlichungen</h2>
-          <div class="h-px flex-1 bg-slate-100"></div>
+        <h3 id="buch-digitales-recruiting">Digitales Recruiting kinderleicht</h3>
+        <p>Praxislösungen für die moderne Personalgewinnung.</p>
+        <div class="editorial-book-actions">
+          <a href="https://www.amazon.de/dp/B0DHY9PRJ1" target="_blank" rel="noopener noreferrer" aria-labelledby="link-digitales-recruiting buch-digitales-recruiting" class="editorial-link"><span id="link-digitales-recruiting">Auf Amazon ansehen</span> <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="grid grid-cols-1 gap-5 max-w-xl mx-auto">
-
-          <!-- Buch 1: KI-Lexikon -->
-          <a
-            href="https://kilexikon.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex gap-5 p-5 border border-slate-200 rounded-xl hover:border-brand-red/50 hover:shadow-md transition-all duration-200"
-          >
-            <div class="flex-shrink-0 w-20">
-              <img
-                src="/images/cover-lexikon.jpg"
-                alt="Das große deutschsprachige KI-Lexikon"
-                class="w-20 rounded-lg shadow-md object-cover ring-1 ring-slate-200"
-              />
-            </div>
-            <div class="flex-1 min-w-0">
-              <span class="inline-block px-2 py-0.5 bg-green-50 text-green-700 text-xs font-bold rounded-full mb-2">
-                Bereits erhältlich
-              </span>
-              <h3 class="font-heading font-bold text-brand-navy text-sm leading-snug group-hover:text-brand-red transition-colors mb-1">
-                Das große deutschsprachige KI-Lexikon
-              </h3>
-              <p class="text-xs text-slate-500 leading-snug mb-2">
-                5.000+ Begriffe · Das erste umfassende KI-Nachschlagewerk auf Deutsch.
-              </p>
-              <span class="text-brand-red text-xs font-semibold group-hover:underline underline-offset-2">
-                kilexikon.com →
-              </span>
-            </div>
-          </a>
-
+      </li>
+      <li class="editorial-book">
+        <div class="editorial-book-cover">
+          <img src="/ruhepuls/buch-ki-einfach-erklaert.webp" alt="" width="420" height="505" loading="lazy" decoding="async" />
         </div>
-      </div>
-
-      <!-- Schluss -->
-      <div class="bg-brand-navy rounded-2xl p-8 md:p-10 text-white">
-
-        <div class="max-w-2xl">
-          <p class="text-xl md:text-2xl font-semibold leading-relaxed mb-5">
-            Mir geht es darum, Menschen die Angst davor zu nehmen, von KI ersetzt zu werden, indem ich sie befähige und zeige, dass es auch einfach sein kann.
-          </p>
-          <p class="text-white/85 text-lg leading-relaxed mb-8">
-            Für einen Austausch über KI bin ich immer offen. Schreib mir einfach.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <a
-              href="mailto:mail.davidmirga@gmail.com"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-red text-white font-bold rounded-xl hover:bg-brand-redDark transition-colors text-sm"
-            >
-              Schreib mir
-            </a>
-            <a
-              href="https://www.linkedin.com/in/david-mirga-847336134/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-transparent text-white font-bold rounded-xl hover:bg-white/10 transition-colors border border-white/25 text-sm"
-            >
-              <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-              LinkedIn
-            </a>
-          </div>
+        <h3 id="buch-ki-einfach-erklaert">KI endlich einfach erklärt</h3>
+        <p>Verstehen, anwenden und beruflich einsetzen.</p>
+        <div class="editorial-book-actions">
+          <a href="https://www.amazon.de/dp/B0FGTR4GZD" target="_blank" rel="noopener noreferrer" aria-labelledby="link-ki-einfach-erklaert buch-ki-einfach-erklaert" class="editorial-link"><span id="link-ki-einfach-erklaert">Auf Amazon ansehen</span> <span aria-hidden="true">↗</span></a>
         </div>
-
-      </div>
-
-    </div>
+      </li>
+      <li class="editorial-book">
+        <div class="editorial-book-cover">
+          <img src="/ruhepuls/buch-ki-lexikon.webp" alt="" width="378" height="550" loading="lazy" decoding="async" />
+        </div>
+        <h3 id="buch-ki-lexikon">Das große deutschsprachige KI-Lexikon</h3>
+        <p>5.000+ Begriffe · Das erste umfassende KI-Nachschlagewerk auf Deutsch.</p>
+        <div class="editorial-book-actions">
+          <a href="https://kilexikon.com/" target="_blank" rel="noopener noreferrer" class="editorial-link">Zum Online-Lexikon <span aria-hidden="true">↗</span></a>
+          <a href="https://www.amazon.de/dp/B0FC23HPRR" target="_blank" rel="noopener noreferrer" aria-labelledby="link-ki-lexikon buch-ki-lexikon" class="editorial-link"><span id="link-ki-lexikon">Auf Amazon ansehen</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+      <li class="editorial-book">
+        <div class="editorial-book-cover">
+          <img src="/ruhepuls/buch-ki-kompass.webp" alt="" width="381" height="550" loading="lazy" decoding="async" />
+        </div>
+        <h3 id="buch-ki-kompass">Der ultimative KI-Kompass</h3>
+        <p>Extra verständlich für Anfänger aller Generationen.</p>
+        <div class="editorial-book-actions">
+          <a href="/downloads/ki-kompass/" class="editorial-link">Kostenloses E-Book</a>
+          <a href="https://www.amazon.de/dp/B0FXTMZPPG" target="_blank" rel="noopener noreferrer" aria-labelledby="link-ki-kompass buch-ki-kompass" class="editorial-link"><span id="link-ki-kompass">Auf Amazon ansehen</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
+    </ul>
   </section>
 
+  <section class="editorial-contact">
+    <div class="editorial-wrap editorial-contact-inner">
+      <div>
+        <p class="editorial-contact-quote">Mir geht es darum, Menschen die Angst davor zu nehmen, von KI ersetzt zu werden, indem ich sie befähige und zeige, dass es auch einfach sein kann.</p>
+        <p>Für einen Austausch über KI bin ich immer offen. Schreib mir einfach.</p>
+      </div>
+      <div class="editorial-actions">
+        <a href="mailto:mail.davidmirga@gmail.com" class="editorial-button editorial-button-primary">Schreib mir</a>
+        <a href="https://www.linkedin.com/in/david-mirga-847336134/" target="_blank" rel="noopener noreferrer" class="editorial-button">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const publications = document.querySelector<HTMLElement>('[data-publications]');
+
+  if (publications && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('editorial-book-arrived');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.2 });
+
+    publications.querySelectorAll('.editorial-book').forEach((book) => observer.observe(book));
+  }
+</script>

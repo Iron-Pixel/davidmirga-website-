@@ -1,7 +1,10 @@
 ---
+import KiCheckAuswahl from '../components/KiCheckAuswahl.astro';
 // src/pages/ki-check.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ReelPlayer from '../components/ReelPlayer.astro';
 import App from '../components/KiKompassQuiz/App.tsx';
+import '../styles/editorial.css';
 
 // Metadaten für Google (Vorschlag 27.11., „ki-reifegrad-check“: 171 Anzeigen, 0 Klicks). „| David Mirga“ hängt das Layout an.
 const pageTitle = "KI-Reifegrad-Check für Unternehmen: 10 Fragen";
@@ -9,66 +12,53 @@ const pageDescription = "Wo steht dein Unternehmen bei KI? 10 Fragen zu Strategi
 ---
 
 <BaseLayout pageTitle={pageTitle} description={pageDescription}>
-
-  <section class="pt-16 md:pt-20 pb-10 bg-white">
-    <div class="container mx-auto max-w-6xl px-6 md:px-10 text-center">
-      <h1 class="text-4xl md:text-5xl font-bold text-[#132B2C] leading-tight mb-6">
-        Wie fit bist du und dein Unternehmen <br class="hidden md:block" />für die KI-Ära?
-      </h1>
-      <p class="text-xl text-[#1F3B3A] leading-relaxed max-w-2xl mx-auto">
-        Du nimmst auf jeden Fall etwas mit. Bei jeder Antwort bekommst du auch immer sofort einen Tipp.
-      </p>
-    </div>
-  </section>
-
-  <section class="pb-16 md:pb-20 bg-white">
-    <div class="container mx-auto max-w-6xl px-6 md:px-10">
-      <App client:only="react" />
-    </div>
-  </section>
-
-  <section class="py-16 md:py-20 bg-[#F2EFE7] text-[#1F3B3A]">
-    <div class="container mx-auto max-w-6xl px-6 md:px-10">
-      <div class="max-w-3xl mx-auto">
-
-        <h2 class="text-3xl md:text-4xl font-bold text-[#132B2C] mb-6">
-          Warum dieser Check?
-        </h2>
-
-        <p class="text-lg leading-relaxed mb-4">
-          Dein Team nutzt längst KI, und keiner redet darüber. Schatten-KI kann für ein Unternehmen sehr gefährlich sein.
+  <section class="quiz-header" aria-labelledby="quiz-title">
+    <div class="editorial-wrap quiz-layout">
+      <div class="quiz-intro">
+        <h1 id="quiz-title" class="editorial-title">Wie fit bist du und dein Unternehmen <em>für die KI-Ära?</em></h1>
+        <p class="editorial-lead">
+          Du nimmst auf jeden Fall etwas mit. Bei jeder Antwort bekommst du auch immer sofort einen Tipp.
         </p>
-
-        <p class="text-lg leading-relaxed mb-12">
-          Der Check zeigt dir in wenigen Minuten, wo ihr steht. Er ersetzt keine Beratung und keine rechtliche Prüfung, aber er gibt dir einen ehrlichen ersten Überblick.
-        </p>
-
-        <div class="grid md:grid-cols-2 gap-6 mb-12">
-          <div class="p-7 bg-white rounded-2xl border-t-4 border-[#B4562F]/70">
-            <h3 class="font-bold text-xl mb-3 text-[#132B2C]">Das Risiko</h3>
-            <p class="text-lg leading-relaxed">
-              Mitarbeiter nutzen private Accounts. Firmendaten landen auf US-Servern.
-              Niemand hat den Überblick.
-            </p>
-          </div>
-          <div class="p-7 bg-white rounded-2xl border-t-4 border-[#132B2C]/70">
-            <h3 class="font-bold text-xl mb-3 text-[#132B2C]">Die Lösung</h3>
-            <p class="text-lg leading-relaxed">
-              Ein klarer Reifegrad. Wissen, wo du stehst. Von dort aus weißt du, was als Nächstes zu tun ist.
-            </p>
-          </div>
-        </div>
-
-        <div class="text-center pt-8 border-t border-[#132B2C]/15">
-          <p class="italic text-[#1F3B3A] mb-4 text-xl">
-            "KI ersetzt keine Mitarbeiter. Sie macht sie leistungsfähiger. Aber nur, wenn das Fundament stimmt."
-          </p>
-          <p class="font-bold text-[#132B2C] text-lg">David Mirga</p>
-          <p class="text-lg text-[#6B7A78]">Diplomierter KI-Manager · 3-facher KI-Autor</p>
-        </div>
-
+      </div>
+      <div class="quiz-flow">
+        <App client:load>
+          <KiCheckAuswahl active="unternehmen" />
+        </App>
       </div>
     </div>
   </section>
 
+  <section class="editorial-wrap editorial-section quiz-context" aria-labelledby="quiz-context-title">
+    <div class="quiz-context-text">
+      <div class="quiz-context-copy">
+        <h2 id="quiz-context-title" class="editorial-heading">Warum dieser Check?</h2>
+        <p>Dein Team nutzt längst KI, und keiner redet darüber. Schatten-KI kann für ein Unternehmen sehr gefährlich sein.</p>
+        <p>Der Check zeigt dir in wenigen Minuten, wo ihr steht. Er ersetzt keine Beratung und keine rechtliche Prüfung, aber er gibt dir einen ehrlichen ersten Überblick.</p>
+      </div>
+      <div class="quiz-context-points">
+        <div>
+          <h3>Das Risiko</h3>
+          <p>Mitarbeiter nutzen private Accounts. Firmendaten landen auf US-Servern. Niemand hat den Überblick.</p>
+        </div>
+        <div>
+          <h3>Die Lösung</h3>
+          <p>Ein klarer Reifegrad. Wissen, wo du stehst. Von dort aus weißt du, was als Nächstes zu tun ist.</p>
+        </div>
+      </div>
+    </div>
+    <div class="quiz-context-reel">
+      <ReelPlayer number="01" title="Dein Team nutzt KI längst." />
+    </div>
+  </section>
+
+  <section class="editorial-band">
+    <figure class="editorial-wrap editorial-section quiz-quote">
+      <blockquote>„KI ersetzt keine Mitarbeiter. Sie macht sie leistungsfähiger. Aber nur, wenn das Fundament stimmt.“</blockquote>
+      <figcaption>
+        <strong>David Mirga</strong>
+        <span>Ehrenamtlich im Vorstand von CAIE</span>
+        <span>Diplomierter KI-Manager · 3-facher KI-Autor</span>
+      </figcaption>
+    </figure>
+  </section>
 </BaseLayout>

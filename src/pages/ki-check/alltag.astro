@@ -1,0 +1,83 @@
+---
+import KiCheckAuswahl from '../../components/KiCheckAuswahl.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AlltagCheck from '../../components/AlltagCheck';
+import '../../styles/editorial.css';
+---
+
+<BaseLayout pageTitle="KI-Check für den Alltag: 15 Fragen" description="Wie sicher nutzt du KI im Alltag? Beantworte 15 Fragen in drei Stufen und finde heraus, was du schon gut machst. Ohne Anmeldung.">
+  <section class="quiz-header alltag-section" aria-labelledby="alltag-title">
+    <div class="editorial-wrap alltag-shell">
+      <div class="quiz-intro">
+        <h1 id="alltag-title" class="editorial-title">Wie sicher nutzt du <em>KI im Alltag?</em></h1>
+        <p class="editorial-lead">Was würdest du in diesen Situationen tun? Teste dich in deinem Tempo, ohne Anmeldung.</p>
+      </div>
+      <AlltagCheck client:load>
+        <KiCheckAuswahl active="alltag" />
+      </AlltagCheck>
+      <noscript><p>Der interaktive Check braucht JavaScript. Du kannst direkt im <a href="https://www.caie.at/kurs" class="alltag-inline">KI-Grundkurs ↗</a> weiterlernen.</p></noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .alltag-shell {
+    max-width: 50rem;
+    display: grid;
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+    padding-block: clamp(1.75rem, 5vw, 4.5rem);
+  }
+
+  .alltag-section .editorial-title { max-width: 24ch; }
+
+  .alltag-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+
+  .alltag-quiz { border-top: 4px solid var(--rp-accent); font-size: 1.0625rem; line-height: 1.55; }
+  .alltag-quiz h2 {
+    margin-bottom: .75rem;
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
+    line-height: 1.15;
+  }
+  .alltag-quiz :is(h2, .alltag-feedback) { scroll-margin-top: calc(var(--site-header-height) + 1rem); }
+  .alltag-quiz .editorial-button { margin-top: 1rem; }
+  .alltag-quiz .editorial-button-primary:disabled { opacity: .7; cursor: default; }
+  .alltag-quiz .alltag-retry { display: flex; }
+  .alltag-levels { margin-top: .8rem; font-weight: 650; }
+
+  .alltag-progress-label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .4rem 1rem;
+    font-weight: 650;
+  }
+  .alltag-quiz progress { display: block; width: 100%; height: .55rem; margin-block: .55rem 1.15rem; accent-color: var(--rp-action); }
+
+  .alltag-quiz fieldset { min-inline-size: 0; display: grid; gap: .6rem; }
+  .alltag-option {
+    display: flex;
+    align-items: baseline;
+    gap: .65rem;
+    padding: .8rem .95rem;
+    border: 1px solid var(--rp-line);
+    border-radius: .4rem;
+    cursor: pointer;
+  }
+  .alltag-option input { flex: none; accent-color: var(--rp-ink); }
+  .alltag-option:has(input:checked) { border-color: var(--rp-ink); background: var(--rp-cream); }
+  .alltag-option[data-state="wrong"] { border-color: var(--rp-action); }
+  .alltag-option[data-state="correct"] { border-color: var(--rp-ink); background: var(--rp-cream); }
+  .alltag-option strong { display: block; }
+  .alltag-quiz fieldset:disabled .alltag-option { cursor: default; }
+  .alltag-feedback { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rp-line); }
+  .alltag-results { margin-block: 1rem; }
+  .alltag-results li { display: flex; justify-content: space-between; gap: .7rem; border-top: 1px solid var(--rp-line); padding-block: .5rem; }
+  .alltag-results strong { white-space: nowrap; }
+</style>

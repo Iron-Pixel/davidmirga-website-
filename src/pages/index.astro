@@ -1,38 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import KiPresseEmbed from '../components/KiPresseEmbed.astro';
+import ReelPlayer from '../components/ReelPlayer.astro';
+import PresseTitel from '../components/PresseTitel.astro';
 
-// Bauplan v2 (26.11.2026), Premium-Fassung. Siehe ENTWURF-STARTSEITE.md
 const KURS_URL = 'https://www.caie.at/kurs';
 const SPRECHSTUNDE_URL = 'https://www.caie.at/de/ki-sprechstunde';
 const LINKEDIN = 'https://www.linkedin.com/in/david-mirga-847336134/';
 const INSTAGRAM = 'https://www.instagram.com/davidmirga_ki_mit_ruhepuls/';
-const AKTUALISIERT = '26. November 2026';
-
-// Gesperrt bis zum Vorstandsbeschluss KI-Sprechstunde (UMBAU-PLAN.md, "Sperre").
-// Nach dem Beschluss: ZEIGE_CAIE_SATZ = true. Der Satz steht dann nicht im ausgelieferten Quelltext, solange false.
-const ZEIGE_CAIE_SATZ = true;
-const CAIE_SATZ = 'Im Rahmen des Vereins Center for AI and Ethics (caie.at) ist es mein Ziel, ehrenamtlich KI den Menschen und Betrieben in Österreich näherzubringen und bei Herausforderungen, vor allem am Anfang, mit Tipps und Ratschlägen zu helfen.';
 
 const faq = [
-  {
-    q: 'Ist das wirklich alles kostenlos?',
-    a: 'Ja. Der Grundkurs, der KI-Kompass und das KI-Lexikon online kosten nichts. Für den KI-Kompass brauchst du nur deine E-Mail-Adresse.',
-  },
-  {
-    q: 'Brauche ich Vorwissen?',
-    a: 'Nein. Wenn du eine E-Mail schreiben kannst, kannst du anfangen. Der Grundkurs beginnt ganz am Anfang.',
-  },
-  {
-    q: 'Was hast du davon?',
-    a: 'Ich will, dass mehr Menschen KI verstehen und selbst nutzen. Und bei jeder Frage, die mir jemand stellt, lerne ich selbst dazu.',
-  },
-  {
-    q: 'Wer steckt hinter dem Grundkurs und den KI Presse News?',
-    a: 'Beides habe ich geschrieben. Bereitgestellt werden sie vom Verein Center for AI and Ethics (CAIE) in Wien, in dem ich ehrenamtlich im Vorstand bin.',
-  },
+  { q: 'Ist das wirklich alles kostenlos?', a: 'Ja. Der Grundkurs, der KI-Kompass und das KI-Lexikon online kosten nichts. Für den KI-Kompass brauchst du nur deine E-Mail-Adresse.' },
+  { q: 'Brauche ich Vorwissen?', a: 'Nein. Wenn du eine E-Mail schreiben kannst, kannst du anfangen. Der Grundkurs beginnt ganz am Anfang.' },
+  { q: 'Was hast du davon?', a: 'Ich will, dass mehr Menschen KI verstehen und selbst nutzen. Und bei jeder Frage, die mir jemand stellt, lerne ich selbst dazu.' },
+  { q: 'Wer steckt hinter dem Grundkurs und den KI Presse News?', a: 'Beides habe ich geschrieben. Bereitgestellt werden sie vom Verein Center for AI and Ethics (CAIE) in Wien, in dem ich ehrenamtlich im Vorstand bin.' },
 ];
-
+const wand = ['karte-1', 'karte-2', 'karte-5', 'karte-3', 'karte-4'];
 const schema = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -70,276 +52,393 @@ const schema = JSON.stringify({
     }
   ]
 });
-
-const kennst = [
-  { t: 'Alle reden von KI, und du fragst dich, ob dein Job bleibt.', link: KURS_URL, l: 'Zum KI-Grundkurs' },
-  { t: 'Du sitzt vor ChatGPT und weißt nicht, was du eintippen sollst.', link: KURS_URL, l: 'Erste Lektion im Grundkurs' },
-  { t: 'Dein Team nutzt längst KI, und keiner redet darüber. Schatten-KI kann für ein Unternehmen sehr gefährlich sein.', link: '/ki-check', l: 'Zum KI-Check' },
-  { t: 'Gefühlt kommt jeden Tag ein neues sensationelles Tool heraus. Was stimmt, und was ist nur Lärm?', link: '/ki-presse-news', l: 'KI-News, gefiltert für Produktivität' },
-  { t: 'Du kennst die Tools, aber in deinem Team kommt KI nicht an.', link: 'mailto:mail.davidmirga@gmail.com', l: 'Schreib mir' },
-];
-
-const ext = (u: string) => u.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
 ---
 
-<BaseLayout
-  pageTitle="Darf’s ein bisschen Hilfe sein? KI leicht verständlich"
+<BaseLayout pageTitle="Darf’s ein bisschen Hilfe sein? KI leicht verständlich"
   description="David Mirga aus Wien: KI leicht verständlich machen, zeigen, was möglich ist und was wirklich funktioniert, und wie auch alle im Team mitziehen können. Autor von drei KI-Büchern und des ersten großen deutschsprachigen KI-Lexikons mit über 5.000 Begriffen. KI-Grundkurs kostenlos, ohne Anmeldung."
+  home={true}
 >
   <script type="application/ld+json" slot="head-schema" set:html={schema} />
+<div class="gm">
 
-  <div class="bg-white text-brand-navy">
+  <!-- 1 · KOPF (Codex) -->
+  <section class="gm-wrap gm-hero">
+    <div class="gm-hero-text">
+      <p class="gm-label">KI für den Alltag</p>
+      <h1>Darf’s ein bisschen <em>Hilfe sein?</em></h1>
+      <p class="gm-intro">Ich zeige dir, wie du KI im Alltag verstehst und sicher ausprobierst. Schritt für Schritt, in deinem Tempo.</p>
+      <div class="gm-actions">
+        <a data-umami-event="Sprechstunde Kopf" class="gm-btn gm-btn-rot" href={SPRECHSTUNDE_URL} target="_blank" rel="noopener">Zur KI-Sprechstunde ↗</a>
+        <a data-umami-event="Grundkurs Kopf" class="gm-btn gm-btn-rand" href={KURS_URL} target="_blank" rel="noopener">Grundkurs kostenlos starten ↗</a>
+      </div>
+      <p class="gm-note">Ehrenamtlich vom Verein CAIE (Center for AI and Ethics): ein kostenloses Telefongespräch von 15&nbsp;Minuten. Es entstehen keine Kosten, auch nicht danach.</p>
+    </div>
+    <figure class="gm-portrait">
+      <div class="gm-portrait-foto"><img src="/ruhepuls/david-mirga-portraet.webp" alt="David Mirga" width="640" height="800" fetchpriority="high" /></div>
+      <figcaption>
+        <div class="gm-portrait-name"><strong>David Mirga</strong><span>KI-Buchautor aus Wien</span></div>
+        <span class="gm-portrait-rolle">Ehrenamtlich im Vorstand des Center for AI and Ethics (Europe)</span>
+      </figcaption>
+    </figure>
+  </section>
 
-  <!-- 1 · KOPF -->
-    <section class="pt-12 md:pt-16 pb-10 md:pb-12">
-      <div class="container mx-auto px-6 md:px-10 max-w-6xl">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+  <!-- 2 · EINSTIEG (Codex) -->
+  <section class="gm-band" id="lernen" aria-label="Wege zum Einstieg">
+    <div class="gm-wrap gm-band-statement" id="ki-grundsatz">
+      <p>Beim Einsatz von KI wird oft viel Zeit und Geld verschwendet. <strong>Nur funktionierende Prozesse schaffen gewinnbringende Ergebnisse.</strong></p>
+    </div>
+    <div class="gm-wrap gm-entry">
+      <article class="gm-zeig"><p class="gm-label">Erste Schritte</p><h2>KI selbst ausprobieren</h2><p>Im Grundkurs lernst du an Beispielen aus dem Alltag.</p><a class="gm-link" href="https://www.caie.at/kurs/1-1-bevor-sie-anfangen-zwei-regeln" target="_blank" rel="noopener">Zur ersten Lektion ↗</a></article>
+      <article class="gm-zeig" style="--i:1">
+        <p class="gm-label">Zwei Selbsttests</p>
+        <h2>KI-Check</h2>
+        <p>15 Fragen für deinen Alltag oder 10 Fragen zum KI-Einsatz im Unternehmen.</p>
+        <div class="gm-check-links">
+          <a class="gm-link" href="/ki-check/alltag/">Alltagscheck starten →</a>
+          <a class="gm-link" href="/ki-check/">Unternehmenscheck starten →</a>
+        </div>
+      </article>
+      <article class="gm-zeig" style="--i:2"><p class="gm-label">Zum Nachschlagen</p><h2>KI-Begriffe verstehen</h2><p>Über 5.000 Begriffe, verständlich erklärt.</p><a class="gm-link" href="https://kilexikon.com/" target="_blank" rel="noopener">KI-Lexikon öffnen ↗</a></article>
+    </div>
+  </section>
 
-          <div class="lg:col-span-7">
-            <figure class="relative pl-14 md:pl-[4.5rem] mb-7">
-              <span aria-hidden="true" class="absolute left-0 -top-5 md:-top-7 font-serif text-[6.5rem] md:text-[8rem] leading-none text-brand-red/85 select-none">“</span>
-              <blockquote class="text-xl md:text-[1.35rem] leading-snug text-[#6B7A78] max-w-md [text-wrap:balance]">Niemand gibt gern zu, dass er bei KI nicht mehr mitkommt.</blockquote>
-            </figure>
-            <h1 class="font-sans font-semibold text-[2.5rem] leading-[1.05] md:text-[3.4rem] lg:text-[3.6rem] tracking-[-0.035em] text-[#132B2C] mb-7">
-              Darf’s ein bisschen<br/>Hilfe sein?
-            </h1>
+  <!-- 3 · KI PRESSE NEWS (Codex: Titelseite als Text auf dem Schreibtisch) -->
+  <section id="presse" class="gm-presse-band">
+    <div class="gm-wrap gm-presse">
+      <div class="gm-zeig">
+        <h2>KI Presse News</h2>
+        <p>Wir filtern die Nachrichten aus der KI-Welt und erklären, was sie für Mitarbeiter und Unternehmer im Arbeitsalltag bedeuten. Mit Originalquellen.</p>
+        <p class="gm-credit"><strong>Redaktion: David Mirga.</strong></p>
+        <a data-umami-event="Zeitung Kopf (Link)" class="gm-btn gm-btn-rand" href="/ki-presse-news">Ausgabe und Archiv lesen →</a>
+      </div>
+      <PresseTitel vergleich={true} />
+    </div>
+  </section>
 
-            {ZEIGE_CAIE_SATZ && (
-              <p class="text-xl md:text-[1.35rem] leading-relaxed text-[#1F3B3A] mb-8 [text-wrap:pretty]">{CAIE_SATZ}</p>
-            )}
+  <!-- 4 · AUS DEM GRUNDKURS (Codex) -->
+  <section class="gm-wrap gm-feature" aria-labelledby="chat-postkarte">
+    <img class="gm-feature-foto" src="/ruhepuls/grundkurs.webp" alt="Eine Frau arbeitet am Küchentisch mit Laptop und Notizbuch." width="1100" height="733" loading="lazy" decoding="async" />
+    <div>
+      <p class="gm-label">Aus dem KI-Grundkurs</p>
+      <h2 id="chat-postkarte">Was darf in den Chat?</h2>
+      <blockquote>„Nur eingeben, was auch auf einer Postkarte stehen dürfte.“</blockquote>
+      <details class="gm-postkarte">
+        <summary>Beispiel ansehen <span aria-hidden="true"></span></summary>
+        <dl>
+          <dt>Mit Kundendaten</dt>
+          <dd>„Schreib [Name] unter [E-Mail-Adresse], dass Auftrag [Auftragsnummer] später kommt.“</dd>
+          <dt>Ohne Kundendaten</dt>
+          <dd>„Formuliere eine höfliche E-Mail an einen Kunden. Die Lieferung verspätet sich um drei Tage.“</dd>
+        </dl>
+      </details>
+      <a class="gm-link" href="https://www.caie.at/kurs/3-4-was-gebe-ich-ein-die-daten-ampel" target="_blank" rel="noopener">Die Daten-Ampel kennenlernen ↗</a>
+    </div>
+  </section>
 
-            <div class="flex flex-col sm:flex-row gap-4 mb-3">
-              <a data-umami-event="Sprechstunde Kopf" href={SPRECHSTUNDE_URL} target="_blank" rel="noopener" class="whitespace-nowrap inline-flex justify-center items-center gap-3 px-7 py-4 bg-brand-red text-white text-lg font-semibold rounded-xl hover:bg-brand-redDark transition-colors">
-                Zur KI-Sprechstunde <span aria-hidden="true">↗</span>
-              </a>
-              <a data-umami-event="Grundkurs Kopf" href={KURS_URL} target="_blank" rel="noopener" class="whitespace-nowrap inline-flex justify-center items-center gap-3 px-7 py-4 border-2 border-[#132B2C]/25 text-[#132B2C] text-lg font-semibold rounded-xl hover:border-[#132B2C] transition-colors">
-                Grundkurs kostenlos starten <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <p class="text-base text-[#6B7A78] mb-10">Ehrenamtlich vom Verein CAIE (Center for AI and Ethics): ein kostenloses Telefongespräch von 15&nbsp;Minuten. Es entstehen keine Kosten, auch nicht danach.<br/>Sprechstunde und Grundkurs findest du auf caie.at, der Website des Vereins.</p>
+  <section id="chef-masche" class="gm-dark-side" aria-labelledby="chef-masche-titel">
+    <div class="gm-wrap gm-dark-side-inner">
+      <div class="gm-dark-side-copy">
+        <p class="gm-label">Die dunkle Seite der KI</p>
+        <h2 id="chef-masche-titel">Die Stimme klingt wie dein Chef.</h2>
+        <p>Du bist in der Buchhaltung. Am Telefon klingt alles vertraut. Angeblich muss eine Überweisung noch heute raus. Die Stimme könnte mit KI nachgeahmt sein.</p>
+        <p class="gm-dark-side-rule"><strong>Leg auf, ruf über die bekannte Nummer zurück und halte die Freigaberegeln eures Betriebs ein.</strong></p>
+        <div class="gm-dark-side-links">
+          <a class="gm-link" href="https://www.caie.at/kurs/4-1-warum-betrug-in-einem-ki-kurs" target="_blank" rel="noopener">Zur Betrugslektion im KI-Grundkurs ↗</a>
+          <a class="gm-link" href="https://www.bundeskriminalamt.at/212/eigentum/betrug/ceo_fraud.html" target="_blank" rel="noopener">Bundeskriminalamt zur Chef-Masche ↗</a>
+        </div>
+      </div>
+      <img class="gm-dark-side-photo" src="/ruhepuls/dark-side-chef-anruf.webp" alt="Auf dem Handy erscheint der Anruf „Chef“. Im Hintergrund greift eine dunkle Roboterhand nach vorn." width="1080" height="720" loading="lazy" decoding="async" />
+    </div>
+  </section>
 
-            <p class="text-base font-semibold text-brand-red mb-2">Meine Mission</p>
-            <p class="text-lg md:text-xl leading-relaxed text-[#6B7A78]">
-              KI leicht verständlich machen.<br/>
-              Zeigen, was möglich ist und was wirklich funktioniert.<br/>
-              Und wie auch alle im Team einfach mitziehen können.
-            </p>
-          </div>
+  <!-- 5 · BÜCHER (Codex) -->
+  <section class="gm-wrap gm-library">
+    <p class="gm-label gm-zeig">Bücher und Nachschlagewerke</p>
+    <h2 class="gm-zeig">Zum Weiterlesen</h2>
+    <div class="gm-books">
+      <a data-umami-event="KI-Kompass" class="gm-book gm-zeig" href="/downloads/ki-kompass">
+        <img src="/ki-kompass.jpg" alt="Cover des KI-Kompasses" width="110" height="165" loading="lazy" />
+        <div><h3>Der ultimative KI-Kompass</h3><p>598 Seiten für alle, die tiefer einsteigen wollen.</p><span class="gm-link">KI-Kompass herunterladen →</span></div>
+      </a>
+      <a data-umami-event="KI-Lexikon" class="gm-book gm-zeig" style="--i:1" href="https://kilexikon.com/" target="_blank" rel="noopener">
+        <img src="/images/cover-lexikon.jpg" alt="Cover des großen KI-Lexikons" width="110" height="165" loading="lazy" />
+        <div><h3>Das große KI-Lexikon</h3><p>Von Agentic AI bis zu den Grundlagen.</p><span class="gm-link">Begriff nachschlagen ↗</span></div>
+      </a>
+    </div>
+  </section>
 
-          <div class="lg:col-span-5 max-w-md mx-auto lg:max-w-none w-full">
-            <div class="flex items-center gap-4 mb-6">
-              <button
-                type="button"
-                id="foto-oeffnen"
-                data-umami-event="Foto vergroessert"
-                class="shrink-0 rounded-full cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-red/40 transition-transform hover:scale-105"
-                aria-label="Foto von David Mirga groß anzeigen"
-              >
-                <img
-                  src="/images/david-mirga-hemd-hoch.jpg"
-                  alt="David Mirga, KI-Buchautor aus Wien"
-                  width="640" height="800"
-                  class="w-24 h-24 rounded-full object-cover object-top ring-2 ring-white shadow-md"
-                />
-              </button>
-              <p class="text-base text-[#6B7A78] leading-snug">
-                <span class="font-semibold text-[#132B2C]">David Mirga</span> · 3-facher KI-Autor<br/>
-                <span class="xl:whitespace-nowrap">Vorstand im Center for AI and Ethics (Europe), Wien</span>
-              </p>
-            </div>
-            <div class="relative rotate-[1deg] hover:rotate-0 transition-transform duration-300">
-              <div class="relative rounded-2xl overflow-hidden ring-1 ring-[#132B2C]/10 shadow-[0_30px_60px_-30px_rgba(19,43,44,0.5)]">
-                <KiPresseEmbed variant="titel" title="KI Presse News – Titelseite der aktuellen Ausgabe" />
+  <!-- 6 · HÄUFIGE FRAGEN (Claude) -->
+  <section class="gm-wrap gm-faq">
+    <h2 class="gm-zeig">Häufige Fragen</h2>
+    {faq.map((f, i) => (
+      <details class="gm-zeig" style={`--i:${i}`}>
+        <summary><span>{f.q}</span><span class="gm-plus" aria-hidden="true">+</span></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <!-- 7 · KI MIT RUHEPULS + STECKST DU FEST? (Claude) -->
+  <section id="kontakt" class="gm-dunkel">
+    <div class="gm-wrap gm-kontakt">
+      <div class="gm-kontakt-kopf gm-zeig">
+        <img src="/images/david-mirga-hemd-hoch.jpg" alt="David Mirga" width="640" height="800" class="gm-rund" loading="lazy" />
+        <div>
+          <p class="gm-label gm-label-hell"><span class="gm-puls" aria-hidden="true"></span>KI mit Ruhepuls</p>
+          <h2>Steckst du fest?</h2>
+          <p class="gm-unter">Schreib mir auf Social Media. Ich antworte persönlich.</p>
+        </div>
+      </div>
+      <div class="gm-impuls-medien">
+        <ReelPlayer number="11" title="Du musst nicht jedes neue KI-Tool kennen." />
+        <div class="gm-impuls-karten">
+          <div class="gm-faecher">
+            {wand.map((k, i) => (
+              <div class="gm-karte" style={`--i:${i}; z-index:${5 - Math.abs(i - 2)}`}>
+                <img src={`/ruhepuls/${k}.jpg`} alt="Karte „Täglicher positiver KI-Impuls“" width="480" height="600" loading="lazy" />
               </div>
-              <a data-umami-event="Zeitung Kopf (Bild)" href="/ki-presse-news" class="absolute inset-0 z-10" aria-label="KI-Wochen-News lesen"></a>
-            </div>
-            <a data-umami-event="Zeitung Kopf (Link)" href="/ki-presse-news" class="mt-5 inline-flex items-center gap-2 text-lg font-semibold text-brand-red hover:text-brand-redDark">
-              Aktuelle Ausgabe lesen <span aria-hidden="true">→</span>
-            </a>
+            ))}
           </div>
-
-        </div>
-
-        <div class="mt-12 md:mt-14 bg-[#F2EFE7] rounded-3xl px-6 md:px-14 py-10 md:py-12 md:w-fit md:mx-auto">
-          <figure class="relative w-fit mx-auto pl-14 md:pl-20">
-            <span aria-hidden="true" class="absolute left-0 -top-3 md:-top-4 font-serif text-[6.5rem] md:text-[8rem] leading-none text-brand-red/85 select-none">“</span>
-            <blockquote class="text-2xl md:text-[1.75rem] leading-snug font-medium tracking-[-0.01em] text-[#132B2C] md:max-w-[37rem]">
-              Wie komme ich bei KI mit, auch wenn ich kein Computer‑Genie bin, und wie nehme ich meine Mitarbeiter und Kollegen dabei mit?
-            </blockquote>
-            <figcaption class="mt-4 text-base text-[#6B7A78]">Hier findest du Antworten auf diese Frage.</figcaption>
-          </figure>
+          <p class="gm-faecher-text gm-zeig">Jeden Werktag ein kurzer <span class="gm-nw">KI-Impuls.</span> Ohne Hype, ohne Fachchinesisch.</p>
         </div>
       </div>
-    </section>
-
-  <!-- Zahlen -->
-  <section class="border-y border-brand-navy/10 bg-white/60">
-    <div class="container mx-auto px-6 md:px-10 max-w-6xl">
-      <dl class="grid grid-cols-2 md:grid-cols-4 md:divide-x divide-brand-navy/10">
-        <div class="py-8 px-4 text-center"><dt class="sr-only">Bücher</dt><dd class="font-sans font-semibold tracking-[-0.03em] text-4xl md:text-5xl text-[#132B2C]">4</dd><p class="text-base text-[#6B7A78] mt-2">Fachbücher, drei über KI</p></div>
-        <div class="py-8 px-4 text-center"><dt class="sr-only">Lexikon</dt><dd class="font-sans font-semibold tracking-[-0.03em] text-4xl md:text-5xl text-[#132B2C]">5.000+</dd><p class="text-base text-[#6B7A78] mt-2">Begriffe im KI-Lexikon</p></div>
-        <div class="py-8 px-4 text-center"><dt class="sr-only">Kurs</dt><dd class="font-sans font-semibold tracking-[-0.03em] text-4xl md:text-5xl text-[#132B2C]">39</dd><p class="text-base text-[#6B7A78] mt-2">Lektionen im Grundkurs</p></div>
-        <div class="py-8 px-4 text-center"><dt class="sr-only">Projekte</dt><dd class="font-sans font-semibold tracking-[-0.03em] text-4xl md:text-5xl text-[#132B2C]">30+</dd><p class="text-base text-[#6B7A78] mt-2">KI-Projekte</p></div>
-      </dl>
+      <div class="gm-mitte gm-zeig">
+        <a data-umami-event="LinkedIn Schluss" class="gm-btn gm-btn-hell" href={LINKEDIN} target="_blank" rel="noopener">Auf LinkedIn ↗</a>
+        <a data-umami-event="Instagram Schluss" class="gm-btn gm-btn-randhell" href={INSTAGRAM} target="_blank" rel="noopener">Auf Instagram ↗</a>
+      </div>
+      <details class="gm-sprechstunde-info">
+        <summary>Zur ehrenamtlichen KI-Sprechstunde</summary>
+        <p>Sprechstunde und Grundkurs findest du auf caie.at, der Website des Vereins. <a class="gm-link" href={SPRECHSTUNDE_URL} target="_blank" rel="noopener">KI-Sprechstunde öffnen ↗</a></p>
+      </details>
+      <p class="gm-kontakt-fuss gm-zeig">Lieber erst selbst probieren? <a data-umami-event="Grundkurs Schluss" href={KURS_URL} target="_blank" rel="noopener">Grundkurs kostenlos starten ↗</a></p>
     </div>
   </section>
 
-  <!-- 2 · KENNST DU DAS? -->
-  <section class="bg-[#132B2C] text-[#F7F4EE] py-16 md:py-20">
-    <div class="container mx-auto px-6 md:px-10 max-w-6xl">
-      <p class="text-base font-semibold text-[#C4643A] mb-4">Kennst du das?</p>
-      <h2 class="font-sans font-semibold text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em] mb-10 max-w-3xl">
-        Die meisten Fragen zu KI beginnen nicht mit Technik, sondern mit einem Gefühl.
-      </h2>
-      <ol class="border-t border-white/15">
-        {kennst.map((k, i) => (
-          <li class="border-b border-white/15">
-            <a data-umami-event={`Kennst du das 0${i + 1}`} href={k.link} {...ext(k.link)} class="group grid md:grid-cols-12 gap-3 md:gap-8 py-7 md:py-8 items-baseline">
-              <span class="md:col-span-1 font-sans font-semibold text-lg text-[#C4643A]">0{i + 1}</span>
-              <span class="md:col-span-7 text-xl md:text-2xl leading-snug text-[#F7F4EE]">{k.t}</span>
-              <span class="md:col-span-4 md:text-right text-lg font-semibold text-[#C4643A] group-hover:text-[#F7F4EE] underline-offset-4 group-hover:underline transition-colors">{k.l} <span aria-hidden="true" class="inline-block group-hover:translate-x-1 transition-transform">→</span></span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+</div>
 
-  <!-- 3 · SELBST LERNEN -->
-  <section class="py-16 md:py-20">
-    <div class="container mx-auto px-6 md:px-10 max-w-6xl">
-      <div class="max-w-3xl mb-10 md:mb-12">
-        <p class="text-base font-semibold text-brand-red mb-4">Bücher, Kurs und Lexikon</p>
-        <h2 class="font-sans font-semibold text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em] text-[#132B2C]">Selbst lernen, im eigenen Tempo.</h2>
-      </div>
+<script>
+  const fan = document.querySelector('.gm-faecher');
+  if (fan && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      fan.classList.add('gm-faecher-offen');
+      observer.disconnect();
+    }, { threshold: 0.35 });
+    observer.observe(fan);
+  }
+</script>
 
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 pb-12 mb-12 border-b border-brand-navy/10">
-        <div class="lg:col-span-5">
-          <p class="text-base font-semibold text-[#6B7A78] mb-2">KI-Grundkurs</p>
-          <h3 class="font-sans font-semibold text-3xl md:text-4xl leading-tight tracking-[-0.025em] text-[#132B2C] mb-6">KI sicher im Alltag nutzen</h3>
-          <a data-umami-event="Grundkurs Abschnitt" href={KURS_URL} target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-8 py-4 bg-brand-red text-white text-lg font-semibold rounded-xl hover:bg-brand-redDark transition-colors">
-            Grundkurs starten <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="lg:col-span-7 text-xl leading-relaxed text-[#1F3B3A] space-y-5">
-          <p>39 kurze Lektionen, jede mit einem kleinen Wissens-Check. Du lernst an Aufgaben aus dem echten Leben.</p>
-          <p class="text-base text-[#6B7A78]">Geschrieben von mir, bereitgestellt vom Verein Center for AI and Ethics (CAIE).</p>
-        </div>
-        <div class="lg:col-span-12">
-          <p class="text-base font-semibold text-brand-red mb-5">Ein kleiner Einblick in den Kurs</p>
-          <ul class="grid md:grid-cols-3 gap-5">
-            <li class="bg-[#F2EFE7] rounded-2xl p-7 border-t-4 border-brand-red/70 text-xl md:text-2xl leading-snug font-medium text-[#132B2C]">„Mensch – KI – Mensch. Ich überlege. Die KI hilft. Ich entscheide.“</li>
-            <li class="bg-[#F2EFE7] rounded-2xl p-7 border-t-4 border-brand-red/70 text-xl md:text-2xl leading-snug font-medium text-[#132B2C]">„Nur eingeben, was auch auf einer Postkarte stehen dürfte.“</li>
-            <li class="bg-[#F2EFE7] rounded-2xl p-7 border-t-4 border-brand-red/70 text-xl md:text-2xl leading-snug font-medium text-[#132B2C]">„Geht es um Geld: auflegen und selbst zurückrufen.“</li>
-          </ul>
-        </div>
-      </div>
+<style is:global>
+  .gm { --ink:#132B2C; --muted:#132B2C; --paper:#FBF8F1; --cream:#F2EFE7; --karte:#F2EFE7; --rost:#B4562F; --rost2:#94451F; --terra:#C4643A; --warm:#F2B48F; --line:rgba(19,43,44,.22);
+        --serif: Fraunces, Georgia, serif; background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.62; overflow-x: clip; }
+  .gm :is(h1,h2,h3,p,blockquote,figure) { margin: 0; }
+  .gm :is(h1,h2,h3) { font-family: var(--serif); font-weight: 600; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+  .gm :where(a) { color: inherit; text-decoration: none; }
+  .gm img { display: block; max-width: 100%; height: auto; }
+  .gm-wrap { width: min(1190px, calc(100% - 104px)); margin-inline: auto; }
+  .gm-label { font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rost); display: flex; align-items: center; gap: 10px; }
+  .gm-link { font-weight: 650; text-decoration: underline !important; text-decoration-thickness: 2px !important; text-decoration-color: var(--terra) !important; text-underline-offset: 6px; }
+  .gm-nw { white-space: nowrap; }
 
-      <div class="grid md:grid-cols-2 gap-12 md:gap-16">
-        <a data-umami-event="KI-Kompass" href="/downloads/ki-kompass" class="group flex gap-8 items-start">
-          <img src="/ki-kompass.jpg" alt="Buchcover Der ultimative KI-Kompass" class="w-32 md:w-36 rounded shadow-[0_20px_40px_-15px_rgba(19,43,44,0.5)] group-hover:-translate-y-1 transition-transform flex-shrink-0" />
-          <div>
-            <h3 class="font-sans font-semibold text-2xl md:text-[1.75rem] leading-tight tracking-[-0.02em] text-[#132B2C] mb-3">Der ultimative KI-Kompass</h3>
-            <p class="text-lg text-[#1F3B3A] mb-4">598 Seiten, verständlich für alle. Als Geschenk zum Herunterladen.</p>
-            <span class="text-brand-red font-semibold text-lg">Lesen →</span>
-          </div>
-        </a>
-        <a data-umami-event="KI-Lexikon" href="https://kilexikon.com/" target="_blank" rel="noopener" class="group flex gap-8 items-start">
-          <img src="/images/cover-lexikon.jpg" alt="Buchcover Das große KI-Lexikon" class="w-32 md:w-36 rounded shadow-[0_20px_40px_-15px_rgba(19,43,44,0.5)] group-hover:-translate-y-1 transition-transform flex-shrink-0" />
-          <div>
-            <h3 class="font-sans font-semibold text-2xl md:text-[1.75rem] leading-tight tracking-[-0.02em] text-[#132B2C] mb-3">Das große KI-Lexikon</h3>
-            <p class="text-lg text-[#1F3B3A] mb-4">Das erste große deutschsprachige KI-Lexikon. Über 5.000 Begriffe, klar erklärt.</p>
-            <span class="text-brand-red font-semibold text-lg">Begriff nachschlagen →</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  /* Knöpfe */
+  .gm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 12px 22px; border-radius: 10px; font-weight: 650; font-size: 18px; text-align: center; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+  .gm-btn:hover { transform: translateY(-2px); }
+  .gm-btn-rot { background: var(--rost); color: #fff; box-shadow: 0 14px 28px -14px rgba(180,86,47,.75); }
+  .gm-btn-rot:hover { background: var(--rost2); }
+  .gm-btn-rand { border: 2px solid rgba(19,43,44,.3); }
+  .gm-btn-rand:hover { border-color: var(--ink); background: var(--cream); }
+  .gm-btn-hell { background: var(--paper); color: var(--ink); }
+  .gm-btn-hell:hover { background: #fff; }
+  .gm-btn-randhell { border: 1.5px solid rgba(251,248,241,.4); color: var(--paper); }
+  .gm-btn-randhell:hover { border-color: var(--warm); color: var(--warm); }
 
-  <!-- 4 · ZUM VERTIEFEN -->
-  <section class="py-16 md:py-20 bg-white/70 border-t border-brand-navy/10">
-    <div class="container mx-auto px-6 md:px-10 max-w-6xl">
-      <div class="max-w-3xl mb-10 md:mb-12">
-        <p class="text-base font-semibold text-brand-red mb-4">Zum Vertiefen</p>
-        <h2 class="font-sans font-semibold text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em] text-[#132B2C]">Für alle, die schon mit KI arbeiten.</h2>
-      </div>
+  /* 1 · Kopf */
+  .gm-hero { display: grid; grid-template-columns: 1.14fr .86fr; gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(36px, 6vh, 72px) clamp(48px, 8vh, 96px); }
+  .gm-hero h1 { font-size: clamp(48px, 5.4vw, 84px); margin: 10px 0 18px; text-wrap: initial; }
+  .gm-hero h1 em { display: block; color: var(--rost); font-style: normal; }
+  .gm-intro { max-width: 43ch; font-size: clamp(19px, 1.65vw, 22px); line-height: 1.5; }
+  .gm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 14px; }
+  .gm-note { max-width: 52ch; color: var(--muted); font-size: 17px; line-height: 1.55; }
+  .gm-portrait-foto { padding: 10px 10px 0; background: var(--ink); border-radius: 8px 8px 0 0; }
+  .gm-portrait img { width: 100%; aspect-ratio: 1.16; object-fit: cover; object-position: 50% 23%; border-radius: 3px; }
+  .gm-portrait-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 12px 18px 14px 22px; background: var(--ink); color: var(--paper); border-radius: 0 0 8px 52px; }
+  .gm-portrait-name strong { font: 600 24px/1.2 var(--serif); }
+  .gm-portrait-name span { font-size: 16px; color: #F7F4EE; }
+  .gm-portrait-rolle { display: block; margin-top: 10px; padding-inline: 18px; color: var(--muted); font-size: 16px; }
 
-      <div>
-        <div class="max-w-3xl divide-y divide-brand-navy/10 border-y border-brand-navy/10">
-          <div class="py-8">
-            <h3 class="font-sans font-semibold text-2xl md:text-[1.75rem] tracking-[-0.02em] text-[#132B2C] mb-3">KI Presse News</h3>
-            <p class="text-lg text-[#1F3B3A] leading-relaxed mb-4">Jede Woche die wichtigsten KI-Nachrichten, kurz und mit Originalquellen. Herausgegeben vom Verein Center for AI and Ethics, in dem ich im Vorstand bin.</p>
-            <a data-umami-event="Zeitung Vertiefen" href="/ki-presse-news" class="text-brand-red font-semibold text-lg">Aktuelle Ausgabe lesen →</a>
-          </div>
-          <div class="py-8">
-            <h3 class="font-sans font-semibold text-2xl md:text-[1.75rem] tracking-[-0.02em] text-[#132B2C] mb-3">KI mit Ruhepuls</h3>
-            <p class="text-lg text-[#1F3B3A] leading-relaxed mb-4">Jeden Werktag ein kurzer KI-Impuls. Ohne Hype, ohne Fachchinesisch.</p>
-            <a data-umami-event="LinkedIn Vertiefen" href={LINKEDIN} target="_blank" rel="noopener" class="text-brand-red font-semibold text-lg">LinkedIn →</a>
-            <span class="text-[#6B7A78]/50 mx-3">·</span>
-            <a data-umami-event="Instagram Vertiefen" href={INSTAGRAM} target="_blank" rel="noopener" class="text-brand-red font-semibold text-lg">Instagram →</a>
-          </div>
-          <div class="py-8">
-            <h3 class="font-sans font-semibold text-2xl md:text-[1.75rem] tracking-[-0.02em] text-[#132B2C] mb-3">Blog</h3>
-            <p class="text-lg text-[#1F3B3A] leading-relaxed mb-4">Längere Texte zu KI im Alltag und im Betrieb.</p>
-            <a data-umami-event="Blog Vertiefen" href="/blog" class="text-brand-red font-semibold text-lg">Zum Blog →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  /* 2 · Einstiegsband */
+  .gm-band { background: var(--ink); color: var(--paper); }
+  .gm-band .gm-label { color: var(--warm); }
+  .gm-band-statement {
+    padding-block: clamp(1.7rem, 3.7vw, 3.2rem) clamp(1.25rem, 2.6vw, 2.2rem);
+    border-bottom: 1px solid rgba(247,244,238,.32);
+  }
+  .gm-band-statement p { max-width: 53ch; font: 500 clamp(1.24rem, 2.25vw, 1.8rem)/1.35 var(--serif); }
+  .gm-band-statement strong { display: block; margin-top: .2em; font-weight: 650; }
 
-  <!-- 5 · HÄUFIGE FRAGEN -->
-  <section class="py-16 md:py-20 border-t border-brand-navy/10">
-    <div class="container mx-auto px-6 md:px-10 max-w-4xl">
-      <h2 class="font-sans font-semibold text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em] text-[#132B2C] mb-12">Häufige Fragen</h2>
-      <div class="border-t border-brand-navy/15">
-        {faq.map((f) => (
-          <details class="group border-b border-brand-navy/15">
-            <summary class="cursor-pointer list-none flex justify-between items-center gap-6 py-7">
-              <h3 class="text-xl md:text-2xl font-medium text-[#132B2C]">{f.q}</h3>
-              <span class="w-10 h-10 flex-shrink-0 rounded-full border border-brand-navy/25 flex items-center justify-center text-brand-red text-2xl group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-lg md:text-xl text-[#1F3B3A] leading-relaxed pb-8 max-w-3xl">{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  .gm-entry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 44px; }
+  .gm-entry article { padding-inline: 28px; border-left: 1px solid rgba(247,244,238,.32); }
+  .gm-entry article:first-child { padding-left: 0; border-left: 0; }
+  .gm-check-links { display: grid; justify-items: start; gap: .4rem; }
+  .gm-entry h2 { font-size: clamp(26px, 2.55vw, 36px); margin: 8px 0 8px; }
+  .gm-entry p:not(.gm-label) { font-size: 17px; color: #F7F4EE; margin-bottom: 10px; }
 
-  <!-- 6 · KONTAKT -->
-  <section id="kontakt" class="bg-[#132B2C] text-[#F7F4EE] py-16 md:py-20">
-    <div class="container mx-auto px-6 md:px-10 max-w-4xl text-center">
-      <h2 class="font-sans font-semibold text-5xl md:text-6xl leading-[1.05] tracking-[-0.035em] mb-6">Steckst du fest?</h2>
-      <p class="text-xl md:text-2xl text-[#F7F4EE]/80 mb-12">Schreib mir auf Social Media. Ich antworte persönlich.</p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a data-umami-event="LinkedIn Schluss" href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 px-9 py-4 bg-[#F7F4EE] text-[#132B2C] text-lg font-semibold rounded-xl hover:bg-[#C4643A] transition-colors">Auf LinkedIn <span aria-hidden="true">↗</span></a>
-        <a data-umami-event="Instagram Schluss" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center gap-2 px-9 py-4 border border-[#F7F4EE]/30 text-[#F7F4EE] text-lg font-semibold rounded-xl hover:border-[#C4643A] hover:text-[#C4643A] transition-colors">Auf Instagram <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="mt-10 text-[#F7F4EE]/65 text-lg">
-        Lieber erst selbst probieren? <a data-umami-event="Grundkurs Schluss" href={KURS_URL} target="_blank" rel="noopener" class="underline underline-offset-4 decoration-[#C4643A] hover:text-[#C4643A]">Grundkurs kostenlos starten ↗</a>
-      </p>
-      <p class="mt-6 text-[#F7F4EE]/60 text-base">Zuletzt aktualisiert: {AKTUALISIERT}</p>
-    </div>
-  </section>
+  /* 3 · Grundkurs-Beispiel, 4 · Presse */
+  .gm-feature, .gm-presse { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 80px); padding-block: clamp(56px, 8vw, 104px); }
+  .gm-feature h2, .gm-presse h2, .gm-library h2, .gm-faq h2 { font-size: clamp(40px, 5vw, 72px); margin: 8px 0 18px; }
+  .gm-feature p:not(.gm-label), .gm-presse p { max-width: 50ch; margin-bottom: 18px; font-size: 19px; }
+  .gm-feature-foto {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 40px 70px -45px rgb(19 43 44 / .6);
+  }
+  .gm-feature blockquote {
+    font: 550 clamp(24px, 2.6vw, 33px)/1.24 var(--serif);
+    border-left: 3px solid var(--rost);
+    padding-left: 16px;
+    margin: 20px 0 14px;
+    max-width: 26ch;
+  }
+  .gm-postkarte { max-width: 48ch; margin-bottom: 14px; border-block: 1px solid rgb(19 43 44 / .24); }
+  .gm-postkarte summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .gm-postkarte summary::-webkit-details-marker { display: none; }
+  .gm-postkarte summary span {
+    width: .55em;
+    height: .55em;
+    margin-right: 3px;
+    border-right: 2px solid var(--rost);
+    border-bottom: 2px solid var(--rost);
+    transform: rotate(45deg);
+  }
+  .gm-postkarte details[open] summary span { transform: rotate(225deg); }
+  .gm-postkarte dl { margin: 5px 0 0; }
+  .gm-postkarte dt { font-weight: 700; }
+  .gm-postkarte dd { margin: 4px 0 14px; }
+  .gm-postkarte dd:last-child { margin-bottom: 0; }
+  .gm-dark-side { background: var(--ink); color: var(--paper); scroll-margin-top: var(--site-header-height); }
+  .gm-dark-side-inner {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(26px, 5vw, 68px);
+    padding-block: clamp(40px, 6.5vw, 84px);
+  }
+  .gm-dark-side .gm-label { color: var(--warm); }
+  .gm-dark-side h2 { font-size: clamp(34px, 4.4vw, 64px); margin: 10px 0 18px; }
+  .gm-dark-side-copy > p:not(.gm-label) { max-width: 48ch; margin-bottom: 18px; }
+  .gm-dark-side-rule { padding-left: 16px; border-left: 3px solid var(--warm); }
+  .gm-dark-side-links { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+  .gm-dark-side-photo { width: 100%; border-radius: 8px; }
+  .gm-sprechstunde-info { margin: 28px auto 0; max-width: 58ch; text-align: left; }
+  .gm-sprechstunde-info summary { cursor: pointer; padding-block: 10px; font-weight: 650; }
+  .gm-sprechstunde-info p { margin-block: 0 10px; }
+  .gm-presse-band { background: var(--cream); }
+  .gm-credit { font-size: 18px; }
 
-  </div>
-  <!-- Foto groß (Klick auf das runde Foto im Kopf) -->
-  <dialog id="foto-gross" class="foto-dialog p-0 bg-transparent max-w-[90vw] max-h-[92vh] overflow-hidden" aria-label="Foto von David Mirga">
-    <img
-      src="/images/david-mirga-hemd-hoch.jpg"
-      alt="David Mirga, KI-Buchautor aus Wien"
-      width="640" height="800"
-      class="block max-h-[78vh] w-auto rounded-2xl shadow-2xl"
-    />
-    <p class="mt-3 text-center text-lg text-white">Klick daneben oder Esc schließt das Foto.</p>
-  </dialog>
-  <script>
-    const knopf = document.getElementById('foto-oeffnen');
-    const dlg = document.getElementById('foto-gross') as HTMLDialogElement | null;
-    knopf?.addEventListener('click', () => dlg?.showModal());
-    dlg?.addEventListener('click', () => dlg.close());
-  </script>
-  <style>
-    .foto-dialog::backdrop { background: rgba(19, 43, 44, 0.85); }
-  </style>
+
+  /* 5 · Bücher */
+  .gm-library { padding-block: clamp(56px, 8vw, 96px); }
+  .gm-books { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 28px; }
+  .gm-book { display: grid; grid-template-columns: clamp(80px, 9vw, 112px) 1fr; gap: 20px; align-items: start; padding-top: 20px; border-top: 1px solid var(--line); }
+  .gm-book img { border-radius: 4px; box-shadow: 0 20px 35px -18px rgba(19,43,44,.6); transform: rotate(-2deg); transition: transform .5s; }
+  .gm-book:hover img { transform: rotate(0) translateY(-4px); }
+  .gm-book h3 { font-size: clamp(26px, 2.8vw, 37px); margin: 4px 0 8px; }
+  .gm-book p { margin-bottom: 8px; }
+
+  /* 6 · FAQ */
+  .gm-faq { max-width: 880px; padding-block: 24px clamp(56px, 8vw, 96px); }
+  .gm-faq details { background: var(--karte); border-radius: 14px; margin-bottom: 12px; padding: 0 26px; }
+  .gm-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 21px; font-weight: 550; }
+  .gm-faq summary::-webkit-details-marker { display: none; }
+  .gm-plus { width: 40px; height: 40px; flex-shrink: 0; border-radius: 99px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 23px; transition: transform .3s; }
+  .gm-faq details[open] .gm-plus { transform: rotate(45deg); }
+  .gm-faq details p { font-size: 19px; line-height: 1.6; padding-bottom: 24px; }
+
+  /* 7 · Dunkler Schluss mit Kartenfächer */
+  .gm-dunkel { background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+  .gm-dunkel::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 999px; background: rgba(196,100,58,.22); filter: blur(110px); top: -260px; right: -200px;  }
+  .gm-kontakt { position: relative; padding-block: clamp(64px, 9vw, 112px); }
+  .gm-kontakt-kopf { display: flex; gap: 28px; align-items: center; justify-content: center; margin: 0 auto 44px; max-width: 760px; }
+  .gm-kontakt-kopf h2 { font-size: clamp(40px, 5vw, 68px); margin: 6px 0 10px; }
+  .gm-label-hell { color: var(--warm); }
+  .gm-unter { font-size: clamp(19px, 1.8vw, 22px); color: rgba(251,248,241,.82); }
+  .gm img.gm-rund { width: 112px; height: 112px; border-radius: 99px; object-fit: cover; object-position: top; flex-shrink: 0; box-shadow: 0 0 0 4px var(--ink), 0 0 0 6px var(--terra); }
+  .gm-puls { width: 11px; height: 11px; border-radius: 99px; background: var(--terra); display: inline-block;  }
+  .gm-faecher { display: flex; justify-content: center; align-items: flex-end; padding-bottom: 40px; }
+  .gm-karte { width: 240px; flex-shrink: 0; margin: 0 -26px; position: relative; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .gm-karte img { width: 100%; border-radius: 12px; box-shadow: 0 40px 60px -30px rgba(0,0,0,.7); }
+  .gm-karte:hover { transform: translateY(-26px) rotate(0) scale(1.06) !important; z-index: 6 !important; }
+  .gm-faecher-text { text-align: center; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); margin-top: 56px; }
+  .gm-mitte { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .gm-kontakt-fuss { text-align: center; font-size: 18px; color: rgba(251,248,241,.78); margin-top: 26px; }
+  .gm-kontakt-fuss a { color: var(--paper); font-weight: 650; text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  .gm-impuls-medien {
+    display: grid;
+    grid-template-columns: minmax(13.5rem, .8fr) minmax(0, 2.2fr);
+    align-items: center;
+    gap: clamp(1.3rem, 5vw, 4.5rem);
+  }
+  .gm-impuls-karten { min-width: 0; }
+  .gm-impuls-medien .gm-faecher { padding-bottom: 1.1rem; }
+  .gm-impuls-medien .gm-karte { width: clamp(8rem, 15vw, 12rem); margin-inline: -1.75rem; }
+  .gm .gm-impuls-medien .gm-faecher-text { margin-top: 1.4rem; }
+  @media (max-width: 850px) {
+    .gm-impuls-medien { grid-template-columns: minmax(0, 1fr); }
+    .gm-impuls-medien .gm-karte { width: clamp(7.75rem, 22vw, 11rem); margin-inline: -2rem; }
+  }
+  @media (max-width: 390px) {
+    .gm-impuls-medien .gm-karte { width: 7rem; margin-inline: -2rem; }
+  }
+
+  /* Der Kartenfächer öffnet sich einmal. Inhalte bleiben sichtbar. */
+  .gm-karte { transform: rotate(calc((var(--i) - 2) * 6deg)) translateY(calc(var(--i) * (4 - var(--i)) * -6px)); }
+  .gm-faecher.gm-faecher-offen .gm-karte { animation: gm-auffaechern .72s ease-out both; }
+  @keyframes gm-auffaechern { from { transform: translateY(12px) rotate(0); } }
+
+  /* Tablet und Handy */
+  @media (max-width: 960px) {
+    .gm-wrap { width: calc(100% - 64px); }
+    .gm-entry article { padding-inline: 16px; }
+    .gm-karte { width: 180px; margin: 0 -40px; }
+  }
+  @media (max-width: 720px) {
+    .gm { font-size: 17px; }
+    .gm-wrap { width: calc(100% - 40px); }
+    .gm-hero, .gm-feature, .gm-presse, .gm-books, .gm-entry, .gm-dark-side-inner { grid-template-columns: 1fr; }
+    .gm-hero { gap: 28px; padding-block: 26px 40px; }
+    .gm-hero h1 { font-size: clamp(34px, 10vw, 64px); margin: 8px 0 14px; }
+    .gm-actions { margin: 20px 0 12px; }
+    .gm-btn { width: 100%; }
+    .gm-portrait img { aspect-ratio: 1.65; object-position: 50% 31%; }
+    .gm-entry { padding-block: 12px; }
+    .gm-entry article, .gm-entry article:first-child { padding: 18px 0; border: 0; }
+    .gm-entry article + article { border-top: 1px solid rgba(247,244,238,.32); }
+    .gm-kontakt-kopf { flex-direction: column; align-items: flex-start; }
+    .gm-faecher { overflow: hidden; }
+    .gm-karte { width: 150px; margin: 0 -48px; }
+    .gm-faq details { padding: 0 18px; }
+    .gm-faq summary { font-size: 19px; }
+  }
+  @media (min-width: 1000px) {
+    .gm-hero { min-height: calc(100svh - var(--site-header-height)); align-content: center; }
+  }
+  @media (max-width: 350px) {
+    .gm-hero { padding-top: 18px; }
+    .gm-hero h1 { font-size: 33px; }
+    .gm-intro { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gm-faecher.gm-faecher-offen .gm-karte { animation: none; }
+    .gm-btn, .gm-book img, .gm-plus { transition: none; }
+  }
+</style>
 </BaseLayout>

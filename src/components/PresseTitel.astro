@@ -1,0 +1,51 @@
+---
+interface Props {
+  vergleich?: boolean;
+  href?: string;
+}
+const { vergleich = false, href = '/ki-presse-news' } = Astro.props;
+const local = import.meta.env.PUBLIC_RUHEPULS_PREVIEW === '1';
+---
+<a class="gm-edition" href={href} data-vergleich={local && vergleich ? 'true' : undefined}
+  data-umami-event="Zeitung Kopf (Bild)">
+  <img class="gm-edition-scene" src="/ruhepuls/zeitungs-schreibtisch.webp" alt="" width="1200" height="800" loading="lazy" />
+        <div class="gm-tf">
+          <span class="gm-tf-regions">Österreich · Deutschland · Schweiz · Die KI-Welt</span>
+          <span class="gm-tf-title">KI Presse News</span>
+          <span class="gm-tf-bar"><span>Mittwoch, 25. November 2026</span><span><strong>Redaktion: David Mirga</strong> · Ausgabe 3</span></span>
+          <span class="gm-tf-aiact"><span class="gm-tf-aiact-label">AI Act · ab 2. Dezember 2026</span><span class="gm-tf-aiact-titel">Neue Verbote, Ende einer Übergangsfrist</span></span>
+          <span class="gm-tf-subject">Office-Entwürfe direkt in Copilot bearbeiten</span>
+        </div>
+</a>
+<script>
+  const cover = document.querySelector<HTMLElement>('[data-vergleich="true"]');
+  if (cover && new URLSearchParams(location.search).get('zeitung') === 'b') cover.dataset.variante = 'b';
+</script>
+<style>
+  .gm-edition { position: relative; isolation: isolate; display: grid; justify-items: center; padding: clamp(14px, 3vw, 42px); background: var(--ink); border-radius: 10px; overflow: hidden; }
+  .gm-edition-scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100% !important; object-fit: fill; }
+  .gm-tf { position: relative; width: 100%; max-width: 31rem; display: block; background-color: #E9C7B1; background-image: url(/ruhepuls/caie-papier.svg); background-size: 900px 900px; padding: 22px 26px 24px; text-align: center; color: #0A1628;
+           box-shadow: 1px 2px 0 #D3B49D, 2px 4px 0 #B89880, 3px 5px 0 #E0C6AE, 3px 7px 10px #110C0880, 0 20px 36px #0009; transform: perspective(900px) rotateX(3deg) rotateZ(-4deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+
+  .gm-tf > span { display: block; }
+  .gm-tf-regions { border-top: 5px solid #0A1628; padding-top: 14px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: #8B1E2D; font-weight: 700; }
+  .gm-tf-title { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 800; font-size: clamp(31px, 4.2vw, 46px); line-height: 1; letter-spacing: -.03em; margin: 12px 0 14px; }
+  .gm-tf-bar { display: flex !important; flex-direction: column; align-items: center; gap: 3px; border-top: 1px solid #0A1628; border-bottom: 5px double #0A1628; padding: 9px 0 10px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; }
+  .gm-tf-aiact { margin: 12px 0 2px; padding: 9px 12px; border-left: 4px solid #8B1E2D; background: #FFF8EC; text-align: left; }
+  .gm-tf-aiact-label { display: block; font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #8B1E2D; }
+  .gm-tf-aiact-titel { display: block; font-family: Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .gm-tf-subject { font-family: Cambria, Georgia, serif; font-size: 20px; line-height: 1.3; margin-top: 16px; }
+  .gm-edition { color: #0A1628; text-decoration: none; display: grid; }
+  .gm-edition .gm-tf::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 46%, #4f382116 49%, #fff4 50%, transparent 54%); }
+  .gm-edition[data-variante="b"] { background: #F2EFE7; padding: 0; border: 1px solid rgba(19,43,44,.22); border-radius: 4px; }
+  .gm-edition[data-variante="b"] .gm-edition-scene { display: none; }
+  .gm-edition[data-variante="b"] .gm-tf { max-width: none; transform: none; box-shadow: none; }
+  .gm-edition[data-variante="b"] .gm-tf::after { display: none; }
+  @media(max-width:720px) {
+    .gm-edition:not([data-variante="b"]) { padding: 13px; }
+    .gm-edition .gm-tf { transform: none; padding: 17px 14px 19px; }
+    .gm-edition[data-variante="b"] .gm-tf { padding-inline: 18px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .gm-edition .gm-tf { transition: none; } }
+
+</style>

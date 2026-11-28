@@ -1,0 +1,44 @@
+---
+interface Props {
+  active: 'alltag' | 'unternehmen';
+}
+
+const { active } = Astro.props;
+const modes = [
+  { id: 'alltag', href: '/ki-check/alltag/', label: 'Für mich' },
+  { id: 'unternehmen', href: '/ki-check/', label: 'Für mein Unternehmen' },
+] as const;
+---
+
+<nav class="check-choice" aria-label="KI-Check auswählen">
+  {modes.map(({ id, href, label }) => (
+    <a href={href} aria-current={id === active ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>
+
+<style>
+  .check-choice {
+    display: grid;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+    gap: .3rem;
+    margin-bottom: 1.35rem;
+    padding: .28rem;
+    background: var(--rp-cream);
+    border: 1px solid var(--rp-line);
+    border-radius: .55rem;
+  }
+  .check-choice a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .45rem;
+    border-radius: .35rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.22;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .check-choice a[aria-current="page"] { background: var(--rp-ink); color: var(--rp-paper); }
+  .check-choice a:not([aria-current]):hover { background: var(--rp-paper); }
+</style>

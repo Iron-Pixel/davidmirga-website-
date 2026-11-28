@@ -1,0 +1,103 @@
+---
+interface Props {
+  number: string;
+  title: string;
+}
+const { number, title } = Astro.props;
+const slug = `reel-${number}`;
+const asset = `/ruhepuls/${slug}`;
+---
+<figure class="gm-reel" data-reel id={slug}>
+  <a
+    href={asset + "-web.mp4"}
+    class="gm-reel-preview"
+    data-reel-preview
+    aria-label={`Reel abspielen – ${title}`}
+  >
+    <img src={asset + "-poster.webp"} alt="" width="540" height="960" loading="lazy" decoding="async" fetchpriority="low" />
+    <span class="gm-reel-play" aria-hidden="true"></span>
+  </a>
+  <video
+    class="gm-reel-video"
+    width="720"
+    height="1280"
+    controls
+    playsinline
+    preload="none"
+    tabindex="0"
+    aria-labelledby={slug + "-title"}
+    data-captions={asset + "-de.vtt"}
+    hidden
+  ></video>
+  <figcaption id={slug + "-title"}>{title}</figcaption>
+</figure>
+<script>
+  for (const reel of document.querySelectorAll<HTMLElement>('[data-reel]')) {
+    const preview = reel.querySelector<HTMLAnchorElement>('[data-reel-preview]');
+    const player = reel.querySelector<HTMLVideoElement>('video');
+
+    if (!preview || !player) continue;
+    preview.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || player.error) return;
+      event.preventDefault();
+
+      const captionTrack = document.createElement('track');
+      captionTrack.kind = 'captions';
+      captionTrack.srclang = 'de';
+      captionTrack.label = 'Deutsch';
+      captionTrack.src = player.dataset.captions ?? '';
+      player.append(captionTrack);
+
+      player.src = preview.href;
+      preview.hidden = true;
+      player.hidden = false;
+      player.focus({ preventScroll: true });
+      player.play().catch(() => {
+        // Die nativen Bedienelemente bleiben aktiv.
+      });
+    }, { passive: false });
+
+    player.addEventListener('error', () => {
+      player.hidden = true;
+      preview.hidden = false;
+      preview.focus({ preventScroll: true });
+    });
+  }
+</script>
+<style>
+  .gm-reel { width: min(100%, 19rem); margin-inline: auto; }
+  .gm-reel-preview, .gm-reel-video {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border: 1px solid rgba(247,244,238,.42);
+    border-radius: .5rem;
+    overflow: hidden;
+    background: var(--rp-ink);
+  }
+  .gm-reel-preview[hidden], .gm-reel-video[hidden] { display: none; }
+  .gm-reel-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .gm-reel-play {
+    position: absolute;
+    left: 50%;
+    top: 70%;
+    display: grid;
+    place-items: center;
+    width: 3.7rem;
+    height: 3.7rem;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    background: var(--rp-paper);
+    color: var(--rp-ink);
+  }
+  .gm-reel-play::before {
+    content: '';
+    margin-left: .17rem;
+    border-block: .52rem solid transparent;
+    border-left: .82rem solid currentColor;
+  }
+  .gm-reel-preview:hover .gm-reel-play { background: var(--rp-warm); }
+  .gm-reel figcaption { font-size: 1rem; line-height: 1.4; margin-top: .65rem; }
+</style>

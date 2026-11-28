@@ -49,40 +49,33 @@ const ResultsView: React.FC<ResultsViewProps> = ({ answers, maxPoints, onRetry }
   }, [stage]);
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <div className="bg-[#F2EFE7] rounded-3xl px-6 md:px-12 py-10 md:py-12 text-center">
-        <p className="text-lg font-semibold text-[#6B7A78] mb-2">Dein Ergebnis</p>
-        <h2 className="text-4xl md:text-5xl font-bold text-[#132B2C] mb-3">{info.name}</h2>
-        <p className="text-lg text-[#1F3B3A] mb-6">
-          Dein Wert: {score10Text} von 10
-        </p>
-
-        {/* 10er-Leiste */}
-        <div className="flex justify-center gap-1.5 mb-8" aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => i + 1).map(n => (
-            <span key={n} className={`h-3 w-6 md:w-8 rounded-full ${n <= filled ? 'bg-[#B4562F]' : 'bg-[#132B2C]/15'}`} />
-          ))}
+    <div className="quiz-result">
+      <div className="quiz-panel quiz-result-panel">
+        <div className="quiz-result-summary">
+          <p className="quiz-kicker">Dein Ergebnis</p>
+          <h2 className="quiz-result-title">{info.name}</h2>
+          <p className="quiz-result-value">Dein Wert: {score10Text} von 10</p>
+          <div className="quiz-meter" aria-hidden="true">
+            {Array.from({ length: 10 }, (_, i) => i + 1).map(n => (
+              <span key={n} className={n <= filled ? 'quiz-meter-filled' : undefined} />
+            ))}
+          </div>
         </div>
-
-        <p className="text-xl leading-relaxed max-w-2xl mx-auto mb-10">{info.text}</p>
-
-        <a
-          href={info.link.href}
-          {...(info.link.external ? { target: '_blank', rel: 'noopener' } : {})}
-          data-umami-event={`KI-Check weiter Stufe ${stage}`}
-          className="inline-flex items-center gap-3 px-8 py-4 bg-[#B4562F] text-white text-lg font-semibold rounded-xl hover:bg-[#94451F] transition-colors"
-        >
-          {info.link.label} <span aria-hidden="true">→</span>
-        </a>
+        <div className="quiz-result-body">
+          <p>{info.text}</p>
+          <a
+            href={info.link.href}
+            {...(info.link.external ? { target: '_blank', rel: 'noopener' } : {})}
+            data-umami-event={`KI-Check weiter Stufe ${stage}`}
+            className="editorial-button editorial-button-primary"
+          >
+            {info.link.label} <span aria-hidden="true">{info.link.external ? '↗' : '→'}</span>
+          </a>
+        </div>
       </div>
-
-      <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-8 text-lg">
-        <button onClick={onRetry} className="text-[#132B2C] font-semibold underline underline-offset-4 hover:text-[#B4562F] transition-colors">
-          Check nochmal machen
-        </button>
-        <a href="/" className="text-[#132B2C] font-semibold underline underline-offset-4 hover:text-[#B4562F] transition-colors">
-          Zur Startseite
-        </a>
+      <div className="quiz-result-links">
+        <button onClick={onRetry} className="quiz-result-link">Check nochmal machen</button>
+        <a href="/" className="quiz-result-link">Zur Startseite</a>
       </div>
     </div>
   );

@@ -21,11 +21,11 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
   <article class="max-w-3xl mx-auto px-4 py-12">
     
     <header class="mb-10 text-center">
-      <span class="inline-block bg-gray-100 text-[#DC2626] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4">
+      <span class="inline-block bg-gray-100 text-[#B4562F] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4">
         {displayCategory}
       </span>
 
-      <h1 class="text-3xl md:text-4xl font-bold text-[#0B1F3F] mb-6 font-['Manrope'] leading-tight">
+      <h1 class="text-3xl md:text-4xl font-bold text-[#132B2C] mb-6 font-['Manrope'] leading-tight">
         {frontmatter.title}
       </h1>
 
@@ -60,14 +60,14 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
       </div>
     )}
 
-    <div class="prose prose-lg prose-slate max-w-none text-[#0B1F3F] 
-                prose-headings:font-['Manrope'] prose-headings:text-[#0B1F3F] 
-                prose-a:text-[#DC2626] prose-img:rounded-xl">
+    <div class="prose prose-lg prose-slate max-w-none text-[#132B2C]
+                prose-headings:font-['Manrope'] prose-headings:text-[#132B2C]
+                prose-a:text-[#B4562F] prose-img:rounded-xl">
       <slot />
     </div>
 
     <div class="mt-16 pt-8 border-t-2 border-gray-100">
-      <div class="bg-gradient-to-r from-[#0B1F3F] to-[#0B1F3F]/90 rounded-xl p-6 text-white shadow-lg md:flex md:items-center md:justify-between">
+      <div class="bg-gradient-to-r from-[#132B2C] to-[#132B2C]/90 rounded-xl p-6 text-white shadow-lg md:flex md:items-center md:justify-between">
         <div class="mb-4 md:mb-0 md:mr-6">
           <h3 class="text-lg font-bold mb-2 font-['Manrope']">Mein Tipp:</h3>
           <p class="text-sm text-gray-200">
@@ -77,7 +77,7 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
         </div>
         <a 
           href="/abonnieren" 
-          class="inline-block px-6 py-3 bg-[#DC2626] text-white text-sm font-bold rounded-lg hover:bg-brand-redDark transition-colors whitespace-nowrap shadow-md"
+          class="inline-block px-6 py-3 bg-[#B4562F] text-white text-sm font-bold rounded-lg hover:bg-brand-redDark transition-colors whitespace-nowrap shadow-md"
         >
           Hier anmelden
         </a>
@@ -85,10 +85,10 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
     </div>
 
     <div class="mt-8">
-      <div class="bg-gray-50 rounded-xl p-6 border-l-4 border-[#DC2626]">
-        <p class="text-[#0B1F3F] text-sm">
+      <div class="bg-gray-50 rounded-xl p-6 border-l-4 border-[#B4562F]">
+        <p class="text-[#132B2C] text-sm">
           <strong>Falls du mehr zu mir und meinem Weg erfahren willst</strong> – und warum gerade ich diesen Artikel schreibe – 
-          <a href="/ueber-mich" class="text-[#DC2626] font-semibold hover:underline">lies hier meine Geschichte (Über mich)</a>
+          <a href="/ueber-mich" class="text-[#B4562F] font-semibold hover:underline">lies hier meine Geschichte (Über mich)</a>
         </p>
       </div>
     </div>

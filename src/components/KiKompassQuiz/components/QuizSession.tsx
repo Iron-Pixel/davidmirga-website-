@@ -36,39 +36,38 @@ const QuizSession: React.FC<QuizSessionProps> = ({ questions, onComplete, onExit
     setCurrentIndex(i => i + 1);
     setSelected(null);
     // Zur neuen Frage nach oben springen, sonst bleibt man unten beim Knopf stehen
-    document.getElementById('ki-check-app')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('ki-check-app')?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
   };
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="quiz-panel quiz-question">
       {/* Kopf: Thema und Fortschritt */}
-      <div className="flex flex-wrap justify-between items-center gap-3 mb-4 text-base">
-        <span className="px-3 py-1 rounded-full bg-[#F2EFE7] text-[#132B2C] font-semibold">
+      <div className="quiz-question-bar">
+        <span className="quiz-kicker">
           {question.category}
         </span>
-        <span className="text-[#6B7A78] font-medium">
+        <span className="quiz-question-count">
           Frage {currentIndex + 1} von {questions.length}
         </span>
       </div>
-      <div className="w-full bg-[#F2EFE7] h-2 rounded-full mb-8 overflow-hidden" aria-hidden="true">
-        <div className="bg-[#B4562F] h-full rounded-full transition-all duration-500" style={{ width: `${progress}%` }} />
-      </div>
+      <progress className="quiz-progress" value={progress} max={100} aria-label="Fortschritt" />
 
       {/* Frage */}
-      <div className="bg-white rounded-2xl border border-[#132B2C]/15 p-6 md:p-10 mb-6">
-        <h3 className="text-2xl md:text-3xl font-bold text-[#132B2C] leading-snug mb-8">
+      <div className="quiz-question-main">
+        <h3 className="quiz-question-title">
           {question.question}
         </h3>
 
-        <div className="space-y-3">
+        <div className="quiz-options">
           {question.options.map((option, idx) => {
-            let cls = 'w-full text-left px-5 py-4 rounded-xl border-2 text-lg transition-colors ';
+            let cls = 'quiz-option text-left ';
             if (!isAnswered) {
-              cls += 'border-[#132B2C]/20 bg-white hover:border-[#B4562F] hover:bg-[#F2EFE7]';
+              cls += 'quiz-option-open';
             } else if (idx === selected) {
-              cls += 'border-[#B4562F] bg-[#F2EFE7] font-semibold';
+              cls += 'quiz-option-selected';
             } else {
-              cls += 'border-transparent bg-white text-[#6B7A78]';
+              cls += 'quiz-option-answered';
             }
             return (
               <button key={idx} onClick={() => choose(idx)} disabled={isAnswered} className={cls}>
@@ -80,15 +79,15 @@ const QuizSession: React.FC<QuizSessionProps> = ({ questions, onComplete, onExit
       </div>
 
       {isAnswered ? (
-        <div className="space-y-6">
-          <div className="bg-[#F2EFE7] border-l-4 border-[#132B2C] rounded-r-xl p-6">
+        <div className="quiz-feedback">
+          <div className="quiz-tip">
             <p className="font-semibold text-[#132B2C] text-lg mb-2">Tipp</p>
             <p className="text-lg leading-relaxed">{question.feedback[selected ?? 0]}</p>
           </div>
           <button
             onClick={next}
             {...(isLast ? { 'data-umami-event': 'KI-Check fertig' } : {})}
-            className="w-full px-8 py-4 bg-[#B4562F] text-white text-lg font-semibold rounded-xl hover:bg-[#94451F] transition-colors"
+            className="editorial-button editorial-button-primary quiz-next-button"
           >
             {isLast ? 'Zum Ergebnis →' : 'Nächste Frage →'}
           </button>
@@ -96,7 +95,7 @@ const QuizSession: React.FC<QuizSessionProps> = ({ questions, onComplete, onExit
       ) : (
         <button
           onClick={onExit}
-          className="block mx-auto mt-4 text-lg text-[#6B7A78] underline underline-offset-4 hover:text-[#B4562F] transition-colors"
+          className="quiz-exit"
         >
           Abbrechen
         </button>
