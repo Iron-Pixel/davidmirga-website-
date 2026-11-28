@@ -10,9 +10,9 @@ const INSTAGRAM = 'https://www.instagram.com/davidmirga_ki_mit_ruhepuls/';
 
 const faq = [
   { q: 'Ist das wirklich alles kostenlos?', a: 'Ja. Der Grundkurs, der KI-Kompass und das KI-Lexikon online kosten nichts. Für den KI-Kompass brauchst du nur deine E-Mail-Adresse.' },
-  { q: 'Brauche ich Vorwissen?', a: 'Nein. Wenn du eine E-Mail schreiben kannst, kannst du anfangen. Der Grundkurs beginnt ganz am Anfang.' },
-  { q: 'Was hast du davon?', a: 'Ich will, dass mehr Menschen KI verstehen und selbst nutzen. Und bei jeder Frage, die mir jemand stellt, lerne ich selbst dazu.' },
-  { q: 'Wer steckt hinter dem Grundkurs und den KI Presse News?', a: 'Beides habe ich geschrieben. Bereitgestellt werden sie vom Verein Center for AI and Ethics (CAIE) in Wien, in dem ich ehrenamtlich im Vorstand bin.' },
+  { q: 'Brauche ich Vorwissen?', a: 'Nein. Wenn du eine E-Mail schreiben kannst, kannst du auch mit KI anfangen. Der Grundkurs beginnt ganz von vorne. Ich habe ihn für Menschen gemacht, die KI zum ersten Mal ausprobieren und sich am Computer noch unsicher fühlen.' },
+  { q: 'Was hast du davon?', a: 'Viele haben Angst vor KI und davor, irgendwann ihren Arbeitsplatz zu verlieren. Wenn du KI verstehst und damit umgehen kannst, hast du auch in Zukunft bessere Karten in deiner Branche.\n\nDer Grundkurs beginnt ganz von vorne. Ich habe ihn für Menschen gemacht, die KI zum ersten Mal ausprobieren wollen. Dafür musst du kein Computer-Ass sein.' },
+  { q: 'Wer steckt hinter dem Grundkurs und den KI Presse News?', a: 'Alles hier hab ich 2026 mit KI entwickelt. Den KI-Anfängerkurs und das dazugehörige Lernspiel habe ich mit Vibe Coding entwickelt. Dazu gehören auch diese Webseite, kilexikon.com und die CAIE-Vereinsseite. Die KI Presse News gebe ich heraus – mit freundlicher Unterstützung von Codex und Claude. Außerdem helfen mir automatisierte Agenten dabei, meinen Social-Media-Content zu erstellen, zu posten und zu pflegen.\n\nDen Grundkurs und die KI Presse News stelle ich dem Wiener Verein Center for AI and Ethics (CAIE) zur Verfügung. Über den Verein läuft auch die kostenlose KI-Sprechstunde. Ich bin dort ehrenamtlich im Vorstand.' },
 ];
 const wand = ['karte-1', 'karte-2', 'karte-5', 'karte-3', 'karte-4'];
 const schema = JSON.stringify({
@@ -66,7 +66,7 @@ const schema = JSON.stringify({
     <div class="gm-hero-text">
       <p class="gm-label">KI für den Alltag</p>
       <h1>Darf’s ein bisschen <em>Hilfe sein?</em></h1>
-      <p class="gm-intro">Ich zeige dir, wie du KI im Alltag verstehst und sicher ausprobierst. Schritt für Schritt, in deinem Tempo.</p>
+      <p class="gm-intro">Ein kleiner Schritt reicht für den Anfang. Ich zeige dir, wie du mit KI anfängst und im Alltag sicherer wirst. In deinem Tempo, egal, wo du gerade stehst. Wie weit du kommen willst, entscheidest du selber. <strong>Du schaffst das.</strong></p>
       <div class="gm-actions">
         <a data-umami-event="Sprechstunde Kopf" class="gm-btn gm-btn-rot" href={SPRECHSTUNDE_URL} target="_blank" rel="noopener">Zur KI-Sprechstunde ↗</a>
         <a data-umami-event="Grundkurs Kopf" class="gm-btn gm-btn-rand" href={KURS_URL} target="_blank" rel="noopener">Grundkurs kostenlos starten ↗</a>
@@ -107,7 +107,7 @@ const schema = JSON.stringify({
     <div class="gm-wrap gm-presse">
       <div class="gm-zeig">
         <h2>KI Presse News</h2>
-        <p>Wir filtern die Nachrichten aus der KI-Welt und erklären, was sie für Mitarbeiter und Unternehmer im Arbeitsalltag bedeuten. Mit Originalquellen.</p>
+        <p>Wir filtern die Nachrichten aus der KI-Welt und zeigen, was für Mitarbeiter und Unternehmer im Arbeitsalltag hilfreich ist. Mit Originalquellen.</p>
         <p class="gm-credit"><strong>Redaktion: David Mirga.</strong></p>
         <a data-umami-event="Zeitung Kopf (Link)" class="gm-btn gm-btn-rand" href="/ki-presse-news">Ausgabe und Archiv lesen →</a>
       </div>
@@ -140,7 +140,7 @@ const schema = JSON.stringify({
       <div class="gm-dark-side-copy">
         <p class="gm-label">Die dunkle Seite der KI</p>
         <h2 id="chef-masche-titel">Die Stimme klingt wie dein Chef.</h2>
-        <p>Du bist in der Buchhaltung. Am Telefon klingt alles vertraut. Angeblich muss eine Überweisung noch heute raus. Die Stimme könnte mit KI nachgeahmt sein.</p>
+        <p>Du bist in der Buchhaltung. Am Telefon klingt alles vertraut. Angeblich muss eine Überweisung noch heute raus. Doch die Stimme könnte mit KI nachgeahmt sein.</p>
         <p class="gm-dark-side-rule"><strong>Leg auf, ruf über die bekannte Nummer zurück und halte die Freigaberegeln eures Betriebs ein.</strong></p>
         <div class="gm-dark-side-links">
           <a class="gm-link" href="https://www.caie.at/kurs/4-1-warum-betrug-in-einem-ki-kurs" target="_blank" rel="noopener">Zur Betrugslektion im KI-Grundkurs ↗</a>
@@ -168,12 +168,12 @@ const schema = JSON.stringify({
   </section>
 
   <!-- 6 · HÄUFIGE FRAGEN (Claude) -->
-  <section class="gm-wrap gm-faq">
+  <section id="faq" class="gm-wrap gm-faq">
     <h2 class="gm-zeig">Häufige Fragen</h2>
     {faq.map((f, i) => (
       <details class="gm-zeig" style={`--i:${i}`}>
         <summary><span>{f.q}</span><span class="gm-plus" aria-hidden="true">+</span></summary>
-        <p>{f.a}</p>
+        {f.a.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
       </details>
     ))}
   </section>
@@ -185,7 +185,7 @@ const schema = JSON.stringify({
         <img src="/images/david-mirga-hemd-hoch.jpg" alt="David Mirga" width="640" height="800" class="gm-rund" loading="lazy" />
         <div>
           <p class="gm-label gm-label-hell"><span class="gm-puls" aria-hidden="true"></span>KI mit Ruhepuls</p>
-          <h2>Steckst du fest?</h2>
+          <h2>Wo steckst du gerade fest?</h2>
           <p class="gm-unter">Schreib mir auf Social Media. Ich antworte persönlich.</p>
         </div>
       </div>
@@ -361,6 +361,7 @@ const schema = JSON.stringify({
   .gm-plus { width: 40px; height: 40px; flex-shrink: 0; border-radius: 99px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 23px; transition: transform .3s; }
   .gm-faq details[open] .gm-plus { transform: rotate(45deg); }
   .gm-faq details p { font-size: 19px; line-height: 1.6; padding-bottom: 24px; }
+  .gm-faq details p:not(:last-child) { padding-bottom: .75rem; }
 
   /* 7 · Dunkler Schluss mit Kartenfächer */
   .gm-dunkel { background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
