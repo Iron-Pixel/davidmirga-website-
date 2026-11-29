@@ -68,10 +68,15 @@ const schema = JSON.stringify({
       <h1>Darf’s ein bisschen <em>Hilfe sein?</em></h1>
       <p class="gm-intro">Ein kleiner Schritt reicht für den Anfang. Ich zeige dir, wie du mit KI anfängst und im Alltag sicherer wirst. In deinem Tempo, egal, wo du gerade stehst. Wie weit du kommen willst, entscheidest du selber. <strong>Du schaffst das.</strong></p>
       <div class="gm-actions">
-        <a data-umami-event="Sprechstunde Kopf" class="gm-btn gm-btn-rot" href={SPRECHSTUNDE_URL} target="_blank" rel="noopener">Zur KI-Sprechstunde ↗</a>
+        <a data-umami-event="Sprechstunde Kopf" class="gm-btn gm-btn-rot" href={SPRECHSTUNDE_URL} target="_blank" rel="noopener">Zur KI-Sprechstunde für Unternehmen ↗</a>
+      </div>
+      <div class="gm-hero-betrieb">
+        <p class="gm-note"><strong>Mehr Gewinn. Mehr Aufträge schneller und genauer abwickeln</strong> – mit dem Team, das Du heute schon hast und das bei KI mitzieht, ohne neue Mitarbeiter einstellen zu müssen. Dadurch auch wieder mehr private Zeit.</p>
+        <p class="gm-note"><strong>Du hast eine konkrete Frage zum KI-Einsatz in deinem Betrieb?</strong> In der ehrenamtlichen KI-Sprechstunde des Vereins CAIE kannst du sie besprechen. Das Telefongespräch dauert 15 Minuten und ist kostenlos.</p>
+      </div>
+      <div class="gm-actions gm-actions-kurs">
         <a data-umami-event="Grundkurs Kopf" class="gm-btn gm-btn-rand" href={KURS_URL} target="_blank" rel="noopener">Grundkurs kostenlos starten ↗</a>
       </div>
-      <p class="gm-note">Ehrenamtlich vom Verein CAIE (Center for AI and Ethics): ein kostenloses Telefongespräch von 15&nbsp;Minuten. Es entstehen keine Kosten, auch nicht danach.</p>
     </div>
     <figure class="gm-portrait">
       <div class="gm-portrait-foto"><img src="/ruhepuls/david-mirga-portraet.webp" alt="David Mirga" width="640" height="800" fetchpriority="high" /></div>
@@ -81,6 +86,12 @@ const schema = JSON.stringify({
       </figcaption>
     </figure>
   </section>
+
+  <div class="gm-motto-band">
+    <div class="gm-motto">
+      <p><span>KI im Unternehmen ist ein Marathon, kein Sprint.</span> <strong>Aber du kannst damit im Marathon sprinten.</strong></p>
+    </div>
+  </div>
 
   <!-- 2 · EINSTIEG (Codex) -->
   <section class="gm-band" id="lernen" aria-label="Wege zum Einstieg">
@@ -96,6 +107,11 @@ const schema = JSON.stringify({
         <div class="gm-check-links">
           <a class="gm-link" href="/ki-check/alltag/">Alltagscheck starten →</a>
           <a class="gm-link" href="/ki-check/">Unternehmenscheck starten →</a>
+        </div>
+        <div class="gm-betrieb">
+          <p class="gm-label">Für Unternehmer</p>
+          <a class="gm-link" href={SPRECHSTUNDE_URL} target="_blank" rel="noopener">Kostenlose CAIE-Sprechstunde ↗</a>
+          <p class="gm-betrieb-hinweis">15 Minuten am Telefon, ehrenamtlich vom Verein CAIE.</p>
         </div>
       </article>
       <article class="gm-zeig" style="--i:2"><p class="gm-label">Zum Nachschlagen</p><h2>KI-Begriffe verstehen</h2><p>Über 5.000 Begriffe, verständlich erklärt.</p><a class="gm-link" href="https://kilexikon.com/" target="_blank" rel="noopener">KI-Lexikon öffnen ↗</a></article>
@@ -259,12 +275,50 @@ const schema = JSON.stringify({
   .gm-intro { max-width: 43ch; font-size: clamp(19px, 1.65vw, 22px); line-height: 1.5; }
   .gm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 14px; }
   .gm-note { max-width: 52ch; color: var(--muted); font-size: 17px; line-height: 1.55; }
+  .gm-hero-betrieb .gm-note + .gm-note { margin-top: 12px; }
+  .gm-hero-text .gm-actions-kurs { margin-block: 16px 0; }
   .gm-portrait-foto { padding: 10px 10px 0; background: var(--ink); border-radius: 8px 8px 0 0; }
   .gm-portrait img { width: 100%; aspect-ratio: 1.16; object-fit: cover; object-position: 50% 23%; border-radius: 3px; }
   .gm-portrait-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 12px 18px 14px 22px; background: var(--ink); color: var(--paper); border-radius: 0 0 8px 52px; }
   .gm-portrait-name strong { font: 600 24px/1.2 var(--serif); }
   .gm-portrait-name span { font-size: 16px; color: #F7F4EE; }
   .gm-portrait-rolle { display: block; margin-top: 10px; padding-inline: 18px; color: var(--muted); font-size: 16px; }
+
+  .gm-motto-band {
+    padding: clamp(20px, 4.0625vw, 52px);
+    background: #fff;
+  }
+  .gm-motto {
+    padding: clamp(22px, 3.125vw, 40px);
+    border: 1px solid rgba(118, 52, 29, .25);
+    border-radius: 12px;
+    background: #f8e5d9;
+    color: var(--ink);
+  }
+  .gm-motto p {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 38px);
+    max-width: 1190px;
+    margin-inline: auto;
+    font: 500 clamp(1.25rem, 2.25vw, 1.8rem)/1.35 var(--serif);
+  }
+  .gm-motto strong {
+    padding-inline-start: clamp(20px, 3vw, 38px);
+    border-inline-start: 1px solid rgba(118, 52, 29, .35);
+    color: #76341d;
+  }
+
+  @media (max-width: 720px) {
+    .gm-motto p { grid-template-columns: 1fr; row-gap: 14px; }
+    .gm-motto strong {
+      padding-inline-start: 0;
+      padding-block-start: 14px;
+      border-inline-start: 0;
+      border-block-start: 1px solid rgba(118, 52, 29, .35);
+    }
+  }
 
   /* 2 · Einstiegsband */
   .gm-band { background: var(--ink); color: var(--paper); }
@@ -280,6 +334,8 @@ const schema = JSON.stringify({
   .gm-entry article { padding-inline: 28px; border-left: 1px solid rgba(247,244,238,.32); }
   .gm-entry article:first-child { padding-left: 0; border-left: 0; }
   .gm-check-links { display: grid; justify-items: start; gap: .4rem; }
+  .gm-betrieb { margin-top: 32px; }
+  .gm-entry .gm-betrieb-hinweis { margin: 6px 0 0; font-size: 16px; }
   .gm-entry h2 { font-size: clamp(26px, 2.55vw, 36px); margin: 8px 0 8px; }
   .gm-entry p:not(.gm-label) { font-size: 17px; color: #F7F4EE; margin-bottom: 10px; }
 
