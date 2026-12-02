@@ -1,22 +1,23 @@
 ---
 // Bettet die KI Presse News von caie.at ein (Dave 25.11.2026). Das Original bleibt beim Verein CAIE auf caie.at,
 // hier wird es nur gezeigt: keine Kopie, kein doppelter Inhalt, jede Woche automatisch aktuell.
-// variant "titel" = Mini-Titelseite (Startseite), "zeitung" = ganze Ausgabe mit Archiv (/ki-presse-news).
+// variant "titel" = Mini-Titelseite, "seite1" = echte Seite 1 wie auf der caie.at-Startseite (Dave 02.12.2026),
+// "zeitung" = ganze Ausgabe mit Archiv (/ki-presse-news).
 interface Props {
-  variant: 'titel' | 'zeitung';
+  variant: 'titel' | 'seite1' | 'zeitung';
   title: string;
 }
 
 const { variant, title } = Astro.props;
 const ORIGIN = import.meta.env.PUBLIC_CAIE_ORIGIN || 'https://www.caie.at';
-const src = `${ORIGIN}/de/ki-woche/einbetten/${variant === 'titel' ? 'titel' : ''}`;
+const src = `${ORIGIN}/de/ki-woche/einbetten/${variant === 'zeitung' ? '' : variant}`;
 ---
 
 <iframe
   data-kiwoche={variant}
   src={src}
   title={title}
-  loading={variant === 'titel' ? 'eager' : 'lazy'}
+  loading={variant === 'zeitung' ? 'lazy' : 'eager'}
   scrolling="no"
   class:list={['kpe', `kpe-${variant}`]}
 ></iframe>
@@ -51,5 +52,6 @@ const src = `${ORIGIN}/de/ki-woche/einbetten/${variant === 'titel' ? 'titel' : '
 <style>
   .kpe { display: block; width: 100%; border: 0; background: transparent; overflow: hidden; }
   .kpe-titel { height: 340px; }
+  .kpe-seite1 { height: 360px; }
   .kpe-zeitung { height: 1400px; }
 </style>
