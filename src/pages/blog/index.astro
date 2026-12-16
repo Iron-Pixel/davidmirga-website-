@@ -12,11 +12,16 @@ if (!shadow) throw Error('Schatten-KI fehlt');
 type Cover = {image?:string; srcset?:string; width?:number; height?:number; alt?:string};
 const covers:Record<string,Cover> = bilder;
 type Entry = Cover & {kind:string;label:string;date:string;title:string;description:string;url:string;number?:number|string};
+import { existsSync } from 'node:fs';
+function pressCover(number: number|string) {
+  const url = '/images/blog/ki-presse/ausgabe-' + number + '.webp';
+  return existsSync('public' + url) ? url : undefined;
+}
 const entries:Entry[] = [
   ...blog.map(({slug,data})=>({image:data.image || undefined,kind:'blog',label:'Blog',date:new Date(data.date).toISOString().slice(0,10),title:data.title,description:data.description,url:'/blog/'+slug+'/'})),
   ...articles.map(a=>({...covers[a.date],kind:'blog',label:a.short?'CAIE · Kurzfassung':'CAIE · Fachbeitrag',date:a.date,title:a.title,description:a.description,url:'/blog/caie/'+a.slug+'/'})),
   {...covers['2026-04-21'],kind:'blog',label:'CAIE · Zweitveröffentlichung',date:'2026-04-21',title:'Schatten-KI im Unternehmen',description:'Warum Mitarbeitende ChatGPT ohne Freigabe nutzen. Hier findest du meinen ursprünglichen Artikel und den Link zur CAIE-Fassung.',url:'/blog/'+shadow.slug+'/'},
-  ...issues.map(i=>({number:i.number,kind:'presse',label:'KI Presse News · Ausgabe '+i.number,date:i.date,title:i.title,description:'',url:i.url})),
+  ...issues.map(i=>({image:pressCover(i.number),number:i.number,kind:'presse',label:'KI Presse News · Ausgabe '+i.number,date:i.date,title:i.title,description:'',url:i.url})),
 ].sort((a,b)=>b.date.localeCompare(a.date));
 const feature=entries.find(e=>e.kind==='blog'&&e.image);
 const format = new Intl.DateTimeFormat('de-AT',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
@@ -44,7 +49,7 @@ const format = new Intl.DateTimeFormat('de-AT',{day:'numeric',month:'long',year:
       {entries.map(e=>(
         <li data-kind={e.kind}>
           <a href={e.url}>
-            {e.kind==='presse' ? <div class="edition" aria-hidden="true">
+            {e.kind==='presse' && e.image ? <img class="frontpage" src={e.image} width="864" height="1080" alt="" loading="lazy" decoding="async" /> : e.kind==='presse' ? <div class="edition" aria-hidden="true">
               <span>KI Presse</span><strong>№ {String(e.number).padStart(2,'0')}</strong>
             </div> : e.image && <img class="thumb" src={e.image} srcset={e.srcset} sizes={e.srcset?'(max-width: 650px) 90vw, 330px':undefined} alt="" width={e.width} height={e.height} loading="lazy" />}
             <div class="story">
@@ -105,6 +110,7 @@ const format = new Intl.DateTimeFormat('de-AT',{day:'numeric',month:'long',year:
   .archive h2{font-size:clamp(1.5rem,2.6vw,2.14rem);line-height:1.14;letter-spacing:-.02em;margin:.55rem 0;text-wrap:pretty}
   .story p{font-size:1.1rem;line-height:1.62}
   .read{display:inline-block;margin-top:.7rem}
+  .frontpage{display:block;width:min(100%,16rem);height:auto;justify-self:center;box-shadow:0 3px 14px #132b2c18}
   .edition{display:grid;justify-items:center;align-content:center;gap:.25rem;padding:1.15rem;background:var(--rp-cream);border-radius:.5rem;font:600 1.4rem/1.1 Fraunces,Georgia,serif}
   .edition span{padding-block:.4rem;border-block:3px double var(--rp-line)}
   .edition strong{font-weight:600;font-size:2rem;color:#94401e}
@@ -121,6 +127,7 @@ const format = new Intl.DateTimeFormat('de-AT',{day:'numeric',month:'long',year:
   @media(max-width:650px){
     .archive a{grid-template-columns:minmax(0,1fr);gap:1rem}
     .story:only-child{grid-column:1}
+    .frontpage{width:min(100%,18rem)}
     .edition{display:none}
     .thumb{max-height:16rem;object-position:center}
     .meta{gap:.2rem .85rem}
