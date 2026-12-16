@@ -1,77 +1,88 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import articles from '../../redaktion/beitraege.json';
+import issues from '../../redaktion/ausgaben.json';
 
-// Alle Posts holen, Drafts filtern, nach Datum sortieren
-const posts = (await getCollection('blog'))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
-
-const pageTitle = "Blog & Insights";
-const description = "Praxiswissen zu KI, Sicherheit und Recruiting. Keine Theorie, sondern Anleitungen für den Alltag.";
+const blog = (await getCollection('blog')).filter(p=>!p.data.draft);
+const shadow = blog.find(p=>p.slug.startsWith('schatten-ki-'));
+if (!shadow) throw Error('Schatten-KI fehlt');
+const entries = [
+  ...blog.map(({slug,data})=>({kind:'blog',label:'Blog',date:new Date(data.date).toISOString().slice(0,10),title:data.title,description:data.description,url:'/blog/'+slug+'/'})),
+  ...articles.map(a=>({kind:'blog',label:a.short?'CAIE · Kurzfassung':'CAIE · Fachbeitrag',date:a.date,title:a.title,description:a.description,url:'/blog/caie/'+a.slug+'/'})),
+  {kind:'blog',label:'CAIE · Zweitveröffentlichung',date:'2026-04-21',title:'Schatten-KI im Unternehmen',description:'Warum Mitarbeitende ChatGPT ohne Freigabe nutzen. Hier findest du meinen ursprünglichen Artikel und den Link zur CAIE-Fassung.',url:'/blog/'+shadow.slug+'/'},
+  ...issues.map(i=>({kind:'presse',label:'KI Presse News · Ausgabe '+i.number,date:i.date,title:i.title,description:'',url:i.url})),
+].sort((a,b)=>b.date.localeCompare(a.date));
+const format = new Intl.DateTimeFormat('de-AT',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 ---
-
-<BaseLayout pageTitle={pageTitle} description={description}>
-  <section class="max-w-7xl mx-auto px-4 py-12">
-    
-    <div class="text-center mb-16">
-      <h1 class="text-4xl md:text-5xl font-bold text-[#132B2C] mb-4 font-['Manrope']">
-        {pageTitle}
-      </h1>
-      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-        {description}
-      </p>
+<BaseLayout pageTitle="Blog & KI Presse News" description="David Mirgas Blog mit Beiträgen über KI im Alltag und im Beruf, seinen Artikeln für CAIE und dem Archiv der KI Presse News.">
+  <section class="journal">
+    <header>
+      <p class="label">David Mirga · Wien</p>
+      <h1>Blog &amp; KI Presse News</h1>
+      <p>Hier schreibe ich darüber, wie KI unsere Arbeit verändert. Dazu findest du meine Beiträge für <a href="https://www.caie.at/de/blog">CAIE</a> und die einzelnen Ausgaben der <a href="/ki-presse-news/">KI Presse News</a>.</p>
+    </header>
+    <div class="filter" role="group" aria-label="Beiträge auswählen" hidden>
+      <button type="button" aria-pressed="true" data-filter="alle">Alle</button>
+      <button type="button" aria-pressed="false" data-filter="blog">Blogbeiträge</button>
+      <button type="button" aria-pressed="false" data-filter="presse">KI Presse News</button>
     </div>
-
-    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => (
-        <a href={`/blog/${post.slug}/`} class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col h-full">
-          
-          <div class="aspect-video w-full overflow-hidden bg-gray-100 relative">
-            {post.data.image ? (
-              <img 
-                src={post.data.image} 
-                alt={post.data.title} 
-                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-            ) : (
-              // Fallback, falls kein Bild da ist
-              <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-400">
-                <span class="text-sm">Kein Bild</span>
-              </div>
-            )}
-            
-            <div class="absolute top-3 left-3">
-              <span class="bg-white/95 backdrop-blur-sm text-[#B4562F] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-sm">
-                {post.data.category.replace('ki-', 'KI ')}
-              </span>
-            </div>
-          </div>
-
-          <div class="p-6 flex flex-col flex-grow">
-            <div class="text-xs text-gray-500 mb-2">
-              {new Date(post.data.date).toLocaleDateString('de-AT', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </div>
-            
-            <h2 class="text-xl font-bold text-[#132B2C] mb-3 line-clamp-2 group-hover:text-[#B4562F] transition-colors font-['Manrope']">
-              {post.data.title}
-            </h2>
-            
-            <p class="text-gray-600 text-sm line-clamp-3 mb-4 flex-grow">
-              {post.data.description}
-            </p>
-
-            <div class="text-[#B4562F] font-semibold text-sm flex items-center mt-auto">
-              Artikel lesen 
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </div>
-          </div>
-        </a>
+    <ol class="archive">
+      {entries.map(e=>(
+        <li data-kind={e.kind}>
+          <a href={e.url}>
+            <div class="meta"><span class="label">{e.label}</span><time datetime={e.date}>{format.format(new Date(e.date))}</time></div>
+            <h2>{e.title}</h2>
+            {e.description && <p>{e.description}</p>}
+            <span class="read">{e.kind==='presse'?'Ausgabe auf caie.at lesen ↗':e.label.includes('Kurzfassung')?'Kurzfassung lesen →':'Beitrag lesen →'}</span>
+          </a>
+        </li>
       ))}
-    </div>
-
+    </ol>
   </section>
 </BaseLayout>
+<script>
+  const bar = document.querySelector<HTMLElement>('.journal .filter');
+  if (bar) {
+    bar.hidden = false;
+    const buttons = bar.querySelectorAll<HTMLButtonElement>('button');
+    function show(kind:string) {
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===kind)));
+      document.querySelectorAll<HTMLElement>('.archive [data-kind]').forEach(card=>{
+        card.hidden = kind!=='alle' && card.dataset.kind!==kind;
+      });
+    }
+    const restore=()=>show(['presse','blog'].includes(location.hash.slice(1))?location.hash.slice(1):'alle');
+    buttons.forEach(b=>b.onclick=()=>{
+      history.pushState(null,'','#'+b.dataset.filter);
+      restore();
+    });
+    window.addEventListener('popstate',restore);
+    restore();
+  }
+</script>
+<style>
+  .journal{max-width:72rem;margin:auto;padding:clamp(2rem,6vw,5rem) 1.25rem;color:#132b2c;line-height:1.6}
+  .journal header{max-width:47rem}
+  .journal h1,.journal h2{font-family:Fraunces,Georgia,serif;line-height:1.16;text-wrap:pretty}
+  .journal h1{font-size:clamp(2.1rem,5vw,3.8rem);margin:.5rem 0 1rem}
+  .journal header p:not(.label){font-size:1.15rem}
+  header a,.read{color:#883c1e;text-decoration:underline;text-underline-offset:.2em}
+  .label,.read{font-weight:700}
+  .label{color:#884021}
+  .filter:not([hidden]),.meta{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+  .filter{margin-top:1.7rem}
+  .filter button{border:1px solid #537071;border-radius:2rem;padding:.55rem 1rem;min-height:44px;font-weight:600}
+  button[aria-pressed=true]{background:#132b2c;color:white}
+  .journal :focus-visible{outline:3px solid #ac4c23;outline-offset:4px}
+  .archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr));gap:1.25rem;margin:2rem 0 0;padding:0;list-style:none}
+  .archive a{display:flex;flex-direction:column;height:100%;background:white;border:1px solid #d5dad5;border-radius:1rem;padding:clamp(1.15rem,3vw,2rem);color:inherit;text-decoration:none;overflow-wrap:anywhere}
+  .archive a:hover{border-color:#884021}
+  .archive a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+  .meta{justify-content:space-between;font-size:.98rem}
+  .archive h2{font-size:clamp(1.45rem,2.4vw,1.8rem);margin:1rem 0}
+  .archive p{font-size:1.05rem}
+  .read{margin-top:auto;padding-top:1.25rem}
+  [data-kind=presse] a{background:#f8f2e7;border-top:4px solid #974b2a}
+  [data-kind=presse] .label{font-family:Georgia,serif;font-size:1.12rem}
+</style>

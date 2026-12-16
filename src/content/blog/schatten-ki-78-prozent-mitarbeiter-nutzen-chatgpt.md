@@ -158,3 +158,5 @@ Die Frage ist nicht, **ob** Ihre Mitarbeiter KI nutzen. Die Frage ist, ob Sie da
 **Über den Autor**
 
 David Mirga ist KI-Stratege, Fachbuchautor und spezialisiert auf die sichere Implementierung von Künstlicher Intelligenz in KMU. Seine Arbeit konzentriert sich auf die Verbindung von Technologie, Datenschutz und Compliance – mit einem klaren Fokus auf Praxistauglichkeit statt Theorie.
+
+Auch im [CAIE-Blog](https://www.caie.at/de/blog/dsgvo-abmahnung-schatten-ki-haftung-mitarbeiter) erschienen am 21. April 2026.
