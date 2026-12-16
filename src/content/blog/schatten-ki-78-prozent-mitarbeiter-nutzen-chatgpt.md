@@ -160,3 +160,5 @@ Die Frage ist nicht, **ob** Ihre Mitarbeiter KI nutzen. Die Frage ist, ob Sie da
 David Mirga ist KI-Stratege, Fachbuchautor und spezialisiert auf die sichere Implementierung von Künstlicher Intelligenz in KMU. Seine Arbeit konzentriert sich auf die Verbindung von Technologie, Datenschutz und Compliance – mit einem klaren Fokus auf Praxistauglichkeit statt Theorie.
 
 Auch im [CAIE-Blog](https://www.caie.at/de/blog/dsgvo-abmahnung-schatten-ki-haftung-mitarbeiter) erschienen am 21. April 2026.
+
+<img src="/images/blog/caie/2026-04-21-1200.webp" srcset="/images/blog/caie/2026-04-21-480.webp 480w, /images/blog/caie/2026-04-21-1200.webp 1200w" sizes="(max-width:768px) 94vw, 730px" width="1200" height="670" alt="Ein Mitarbeiter im Großraumbüro nutzt heimlich einen Chatbot" loading="lazy" style="max-height:70vh;width:auto;margin-inline:auto;object-fit:contain;border-radius:.5rem" />

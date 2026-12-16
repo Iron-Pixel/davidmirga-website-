@@ -1,25 +1,29 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import bilder from '../../../redaktion/bilder.json';
 import articles from '../../../redaktion/beitraege.json';
 
 export function getStaticPaths(){
   return articles.map(article=>({params:{slug:article.slug},props:{article}}));
 }
 const {article}=Astro.props;
+const cover=(bilder as Record<string,(typeof bilder)[keyof typeof bilder]>)[article.date];
 const date=new Date(article.date).toLocaleDateString('de-AT',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 ---
-<BaseLayout pageTitle={article.title} description={article.description} canonical={article.original} type="article">
+<BaseLayout pageTitle={article.title} description={article.description} canonical={article.original} type="article" shareImage={cover?.image}>
   <article class="column">
     <a class="back" href="/blog/#blog">← Alle Blogbeiträge</a>
     <p class="byline">David Mirga · {article.short?'Kurzfassung':'Fachbeitrag'} · <time datetime={article.date}>{date}</time></p>
     <h1>{article.title}</h1>
     <p class="lead">{article.description}</p>
+    {cover && <img class="cover" src={cover.image} srcset={cover.srcset} sizes="(max-width:768px) 94vw, 728px" width={cover.width} height={cover.height} alt={cover.alt} />}
     <p class="origin">Veröffentlicht am {date} im <a href={article.original}>CAIE-Blog ↗</a>. Seit 16. Dezember 2026 auch hier im Archiv. Der Text gibt den damaligen Stand wieder.</p>
     <div class="copy" set:html={article.body} />
     <aside><a href={article.original}>Original bei CAIE lesen ↗</a><a href="/blog/">Zum Blog und zur KI Presse →</a></aside>
   </article>
 </BaseLayout>
 <style>
+  .cover{display:block;max-height:min(80vh,46rem);max-width:100%;width:auto;height:auto;object-fit:contain;margin:1.75rem auto;border-radius:.5rem}
   .column{max-width:48rem;margin:auto;padding:clamp(2rem,6vw,4rem) 1.3rem;color:#132b2c;line-height:1.75;font-size:clamp(1.075rem,2vw,1.18rem);overflow-wrap:anywhere}
   .column a{font-weight:650;color:#883c1e;text-decoration:underline;text-underline-offset:.2em}
   .column h1,.copy :global(h2),.copy :global(h3){font-family:Fraunces,Georgia,serif;text-wrap:pretty;line-height:1.18}

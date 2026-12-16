@@ -17,19 +17,19 @@ const categoryLabels: Record<string, string> = {
 const displayCategory = categoryLabels[frontmatter.category] || frontmatter.category;
 ---
 
-<BaseLayout pageTitle={frontmatter.title} description={frontmatter.description}>
+<BaseLayout shareImage={frontmatter.image} pageTitle={frontmatter.title} description={frontmatter.description}>
   <article class="max-w-3xl mx-auto px-4 py-12">
     
     <header class="mb-10 text-center">
-      <span class="inline-block bg-gray-100 text-[#B4562F] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4">
+      <span class="inline-block bg-[#F2EFE7] text-[#94401e] text-base font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4">
         {displayCategory}
       </span>
 
-      <h1 class="text-3xl md:text-4xl font-bold text-[#132B2C] mb-6 font-['Manrope'] leading-tight">
+      <h1 class="text-3xl md:text-4xl font-bold text-[#132B2C] mb-6 font-['Fraunces'] leading-tight">
         {frontmatter.title}
       </h1>
 
-      <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
+      <div class="flex flex-wrap justify-center gap-4 text-base text-[#405858]">
         <span>{new Date(frontmatter.date).toLocaleDateString('de-AT')}</span>
         <span>•</span>
         <span>{frontmatter.author}</span>
@@ -39,11 +39,11 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
     </header>
 
     {frontmatter.image && (
-      <div class="mb-10 w-full overflow-hidden rounded-xl shadow-md border border-gray-100">
+      <div class="mb-10 w-full">
         <img 
           src={frontmatter.image} 
           alt={frontmatter.title}
-          class="w-full h-[250px] md:h-[350px] object-cover"
+          class="mx-auto rounded-lg max-w-full max-h-[75vh] h-auto object-contain"
           loading="eager"
         />
       </div>
@@ -61,7 +61,7 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
     )}
 
     <div class="prose prose-lg prose-slate max-w-none text-[#132B2C]
-                prose-headings:font-['Manrope'] prose-headings:text-[#132B2C]
+                prose-headings:font-['Fraunces'] prose-headings:text-[#132B2C]
                 prose-a:text-[#B4562F] prose-img:rounded-xl">
       <slot />
     </div>
@@ -69,7 +69,7 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
     <div class="mt-16 pt-8 border-t-2 border-gray-100">
       <div class="bg-gradient-to-r from-[#132B2C] to-[#132B2C]/90 rounded-xl p-6 text-white shadow-lg md:flex md:items-center md:justify-between">
         <div class="mb-4 md:mb-0 md:mr-6">
-          <h3 class="text-lg font-bold mb-2 font-['Manrope']">Mein Tipp:</h3>
+          <h3 class="text-lg font-bold mb-2 font-['Fraunces']">Mein Tipp:</h3>
           <p class="text-sm text-gray-200">
             Abonniere den <strong>KI im Puls</strong> Newsletter. Du bekommst professionelle Workflows, 
             praxisnahe Tools und klare Hintergrundinformationen – vieles abseits des Hypes.
