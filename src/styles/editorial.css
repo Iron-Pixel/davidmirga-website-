@@ -12,7 +12,7 @@
 .editorial-copy { min-width: 0; }
 .editorial-label {
   color: var(--rp-action);
-  font-family: Inter, sans-serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: .07em;
@@ -104,7 +104,7 @@
   align-items: flex-start;
   gap: .55rem;
   padding: clamp(.85rem, 1.6vw, 1.35rem);
-  border: 1px solid rgb(19 43 44 / .18);
+  border: 1px solid rgb(12 26 49 / .18);
   border-radius: .35rem;
   background: var(--rp-paper);
 }
@@ -114,7 +114,7 @@
   width: 100%;
   aspect-ratio: 1 / 1.16;
   margin-bottom: .55rem;
-  background: #f2efe7;
+  background: #F5EBD4;
   border-radius: .18rem;
 }
 .editorial-book-cover img {
@@ -122,7 +122,7 @@
   height: 100%;
   max-height: 88%;
   object-fit: contain;
-  filter: drop-shadow(.2rem .35rem .4rem rgb(19 43 44 / .24));
+  filter: drop-shadow(.2rem .35rem .4rem rgb(12 26 49 / .24));
 }
 .editorial-book h3 {
   margin: 0;
@@ -171,7 +171,7 @@
   align-items: center;
 }
 .editorial-contact-quote {
-  font: 600 clamp(1.45rem, 2.7vw, 2.25rem)/1.25 Fraunces, Georgia, serif;
+  font: 400 clamp(1.45rem, 2.7vw, 2.25rem)/1.25 Georgia, serif;
   max-width: 39ch;
   margin-bottom: .95rem;
 }
@@ -196,8 +196,8 @@
 .editorial-button:hover { text-decoration: underline; }
 .editorial-button-primary {
   border-color: transparent;
-  background: var(--rp-action);
-  color: #fff;
+  background: var(--rp-warm);
+  color: var(--rp-ink);
 }
 .rp-page .editorial-contact :focus-visible { outline-color: var(--rp-warm); }
 .editorial-press { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
@@ -209,7 +209,7 @@
 .editorial-cover { --ink: var(--rp-ink); }
 .rp-page .editorial-cover .editorial-label {
   margin-bottom: .6rem;
-  font: 700 1rem/1.35 Inter, sans-serif;
+  font: 700 1rem/1.35 "Segoe UI", system-ui, sans-serif;
 }
 .editorial-principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .editorial-principles .editorial-label { margin-bottom: .45rem; }
@@ -390,7 +390,7 @@
 .quiz-quote blockquote {
   max-width: 36ch;
   color: var(--rp-ink);
-  font: 600 clamp(1.6rem, 3.7vw, 2.9rem)/1.2 Fraunces, Georgia, serif;
+  font: 400 clamp(1.6rem, 3.7vw, 2.9rem)/1.2 Georgia, serif;
 }
 .quiz-quote figcaption { display: grid; gap: .15rem; margin-top: 1.15rem; font-size: 1rem; }
 @media (max-width: 780px) {
@@ -410,9 +410,9 @@
 .quiz-context-reel .gm-reel figcaption {
   order: -1;
   margin-block: 0 .6rem;
-  font: 600 1.25rem/1.25 Fraunces, Georgia, serif;
+  font: 400 1.25rem/1.25 Georgia, serif;
 }
 .quiz-context-reel :is(.gm-reel-preview,.gm-reel-video) {
   border-color: var(--rp-line);
-  box-shadow: 0 .75rem 2rem rgb(19 43 44 / .12);
+  box-shadow: 0 .75rem 2rem rgb(12 26 49 / .12);
 }

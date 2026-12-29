@@ -81,7 +81,7 @@ const QuizSession: React.FC<QuizSessionProps> = ({ questions, onComplete, onExit
       {isAnswered ? (
         <div className="quiz-feedback">
           <div className="quiz-tip">
-            <p className="font-semibold text-[#132B2C] text-lg mb-2">Tipp</p>
+            <p className="font-semibold text-[#0C1A31] text-lg mb-2">Tipp</p>
             <p className="text-lg leading-relaxed">{question.feedback[selected ?? 0]}</p>
           </div>
           <button

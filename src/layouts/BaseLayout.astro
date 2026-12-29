@@ -28,6 +28,7 @@ const navigation: { href: string; label: string; external?: boolean }[] = [
   { href: '/ki-check', label: 'KI-Check' },
   { href: 'https://www.caie.at/de/ki-sprechstunde', label: 'KI-Sprechstunde', external: true },
   { href: '/ki-presse-news', label: 'KI Presse News' },
+  { href: '/blog', label: 'Blog' },
   { href: '/ueber-mich', label: 'Über mich' },
 ];
 const activePage = Astro.url.pathname.replace(/\/$/, '');
@@ -46,7 +47,7 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
   <link rel="manifest" href="/site.webmanifest">
   <link rel="shortcut icon" href="/favicon.ico">
 
-  <meta name="theme-color" content="#132B2C" />
+  <meta name="theme-color" content="#0C1A31" />
   
   <title>{pageTitle} | David Mirga</title>
   <meta name="description" content={description} />
@@ -72,8 +73,6 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
   <meta name="geo.position" content="48.2082;16.3738" />
   <meta name="ICBM" content="48.2082, 16.3738" />
   
-  <link rel="preload" href="/ruhepuls/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/ruhepuls/inter.woff2" as="font" type="font/woff2" crossorigin />
 
   <slot name="head-schema" />
 
@@ -128,35 +127,35 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
     <slot />
   </main>
   
-  <footer class="site-foot bg-white border-t border-[#132B2C]/10 pt-14 pb-10 mt-0">
+  <footer class="site-foot border-t border-white/20 pt-14 pb-10 mt-0">
     <div class="container mx-auto max-w-6xl px-6 md:px-10">
       <div class="grid gap-10 md:grid-cols-12">
         <div class="md:col-span-5">
-          <p class="font-serif text-2xl text-[#132B2C] mb-2">David Mirga</p>
-          <p class="text-base text-[#132B2C] mb-5">Wien, Österreich</p>
+          <p class="font-serif text-2xl text-brand-white mb-2">David Mirga</p>
+          <p class="text-base text-brand-white mb-5">Wien, Österreich</p>
 
         </div>
         <div class="md:col-span-2 flex flex-col gap-3 text-base">
-          <p class="font-semibold text-[#132B2C]">Über mich</p>
-          <a href="/ueber-mich" class="text-[#132B2C] hover:text-brand-red transition-colors">Werdegang</a>
-          <a href="/presse" class="text-[#132B2C] hover:text-brand-red transition-colors">Presse</a>
-          <a href="/#kontakt" class="text-[#132B2C] hover:text-brand-red transition-colors">Kontakt</a>
+          <p class="font-semibold text-brand-white">Über mich</p>
+          <a href="/ueber-mich" class="text-brand-white hover:text-brand-gold transition-colors">Werdegang</a>
+          <a href="/presse" class="text-brand-white hover:text-brand-gold transition-colors">Presse</a>
+          <a href="/#kontakt" class="text-brand-white hover:text-brand-gold transition-colors">Kontakt</a>
         </div>
         <div class="md:col-span-3 flex flex-col gap-3 text-base">
-          <p class="font-semibold text-[#132B2C]">Inhalte</p>
-          <a href="/ki-presse-news" class="text-[#132B2C] hover:text-brand-red transition-colors">KI Presse News</a>
-          <a href="/blog" class="text-[#132B2C] hover:text-brand-red transition-colors">Blog</a>
-          <a href="/abonnieren" class="text-[#132B2C] hover:text-brand-red transition-colors">Abonnieren</a>
-          <a href="/ki-check" class="text-[#132B2C] hover:text-brand-red transition-colors">KI-Check</a>
-          <a href="/downloads/ki-kompass" class="text-[#132B2C] hover:text-brand-red transition-colors">Downloads</a>
+          <p class="font-semibold text-brand-white">Inhalte</p>
+          <a href="/ki-presse-news" class="text-brand-white hover:text-brand-gold transition-colors">KI Presse News</a>
+          <a href="/blog" class="text-brand-white hover:text-brand-gold transition-colors">Blog</a>
+          <a href="/abonnieren" class="text-brand-white hover:text-brand-gold transition-colors">Abonnieren</a>
+          <a href="/ki-check" class="text-brand-white hover:text-brand-gold transition-colors">KI-Check</a>
+          <a href="/downloads/ki-kompass" class="text-brand-white hover:text-brand-gold transition-colors">Downloads</a>
         </div>
         <div class="md:col-span-2 flex flex-col gap-3 text-base">
-          <p class="font-semibold text-[#132B2C]">Rechtliches</p>
-          <a href="/impressum" class="text-[#132B2C] hover:text-brand-red transition-colors">Impressum</a>
-          <a href="/datenschutz" class="text-[#132B2C] hover:text-brand-red transition-colors">Datenschutz</a>
+          <p class="font-semibold text-brand-white">Rechtliches</p>
+          <a href="/impressum" class="text-brand-white hover:text-brand-gold transition-colors">Impressum</a>
+          <a href="/datenschutz" class="text-brand-white hover:text-brand-gold transition-colors">Datenschutz</a>
         </div>
       </div>
-      <div class="mt-12 pt-6 border-t border-[#132B2C]/10 flex flex-col gap-2 text-base text-[#132B2C]">
+      <div class="mt-12 pt-6 border-t border-white/20 flex flex-col gap-2 text-base text-brand-white">
         <span>&copy; {new Date().getFullYear()} David Mirga · Wien</span>
       </div>
     </div>

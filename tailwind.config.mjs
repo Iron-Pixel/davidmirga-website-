@@ -11,31 +11,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        white: '#FBF8F1',
+        white: '#FFFDF7',
         slate: {
-          50: '#FBF8F1', 100: '#F2EFE7', 200: '#F2EFE7', 300: '#F7F4EE',
-          400: '#132B2C', 500: '#132B2C', 600: '#132B2C', 700: '#132B2C',
-          800: '#132B2C', 900: '#132B2C',
+          50: '#FBF6E9', 100: '#F5EBD4', 200: '#F5EBD4', 300: '#FFFDF7',
+          400: '#0C1A31', 500: '#0C1A31', 600: '#0C1A31', 700: '#0C1A31',
+          800: '#0C1A31', 900: '#0C1A31',
         },
-        blue: { 50: '#F2EFE7', 600: '#B4562F', 700: '#132B2C' },
-        green: { 50: '#F2EFE7', 100: '#F2EFE7', 500: '#132B2C', 600: '#132B2C', 700: '#132B2C' },
-        red: { 50: '#F2EFE7', 200: '#F2B48F', 500: '#C4643A', 600: '#B4562F', 700: '#94451F' },
+        blue: { 50: '#F5EBD4', 600: '#735017', 700: '#0C1A31' },
+        green: { 50: '#F5EBD4', 100: '#F5EBD4', 500: '#0C1A31', 600: '#0C1A31', 700: '#0C1A31' },
+        red: { 50: '#F5EBD4', 200: '#F3CE88', 500: '#996C26', 600: '#735017', 700: '#735017' },
         brand: {
-          navy: '#132B2C',
-          red: '#B4562F',
-          redDark: '#94451F',
+          gold: '#F3CE88',
+          navy: '#0C1A31',
+          red: '#735017',
+          redDark: '#735017',
           white: '#FFFFFF',
-          light: '#F2EFE7',
+          light: '#F5EBD4',
         },
         action: {
-          DEFAULT: '#B4562F',
-          hover: '#94451F',
+          DEFAULT: '#735017',
+          hover: '#735017',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        heading: ['Fraunces', 'Georgia', 'serif'],
-        serif: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Segoe UI', 'system-ui', 'sans-serif'],
+        heading: ['Georgia', 'serif'],
+        serif: ['Georgia', 'serif'],
       },
     },
   },

@@ -33,7 +33,7 @@ export default function App({ children }: { children?: ReactNode }) {
   };
 
   return (
-    <div ref={app} id="ki-check-app" data-view={view} className="scroll-mt-24 text-[#132B2C]">
+    <div ref={app} id="ki-check-app" data-view={view} className="scroll-mt-24 text-[#0C1A31]">
       {view === 'start' && (
         <div className="quiz-panel quiz-start">
           {children}
