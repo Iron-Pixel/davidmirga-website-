@@ -1,0 +1,24 @@
+---
+// Einstieg einer Unterseite mit 3D-Motiv. Der Verlauf hinter dem Bild ist aus dem linken Bildrand gemessen.
+interface Props {
+  motiv: 'mauer' | 'treppe' | 'gabelung' | 'zeitungen' | 'buch' | 'mikrofon' | 'umschlag' | 'kompass' | 'leer';
+  ganz?: boolean;
+}
+const { motiv, ganz = false } = Astro.props;
+const verlauf: Record<Props['motiv'], string> = {
+  mauer: 'rgb(11, 32, 77) 0%, rgb(11, 30, 72) 20%, rgb(9, 28, 70) 32%, rgb(9, 28, 69) 40%, rgb(9, 24, 61) 55%, rgb(17, 42, 96) 75%, rgb(44, 85, 141) 100%',
+  treppe: 'rgb(12, 31, 74) 0%, rgb(9, 28, 70) 20%, rgb(9, 27, 67) 32%, rgb(7, 21, 56) 40%, rgb(21, 45, 93) 55%, rgb(40, 79, 136) 75%, rgb(43, 84, 140) 100%',
+  gabelung: 'rgb(195, 175, 124) 0%, rgb(191, 171, 120) 20%, rgb(211, 177, 87) 32%, rgb(217, 186, 93) 40%, rgb(228, 203, 113) 55%, rgb(240, 219, 138) 75%, rgb(242, 224, 148) 100%',
+  zeitungen: 'rgb(214, 180, 86) 0%, rgb(221, 191, 93) 20%, rgb(227, 199, 100) 32%, rgb(229, 203, 108) 40%, rgb(234, 211, 118) 55%, rgb(237, 216, 127) 75%, rgb(240, 222, 140) 100%',
+  buch: 'rgb(9, 28, 68) 0%, rgb(8, 26, 65) 20%, rgb(8, 26, 64) 32%, rgb(14, 33, 76) 40%, rgb(25, 55, 106) 55%, rgb(40, 79, 136) 75%, rgb(45, 87, 145) 100%',
+  mikrofon: 'rgb(12, 33, 78) 0%, rgb(11, 30, 73) 20%, rgb(10, 29, 71) 32%, rgb(9, 28, 68) 40%, rgb(8, 24, 60) 55%, rgb(32, 66, 120) 75%, rgb(41, 81, 138) 100%',
+  umschlag: 'rgb(12, 35, 79) 0%, rgb(10, 31, 74) 20%, rgb(11, 30, 72) 32%, rgb(10, 29, 71) 40%, rgb(9, 27, 67) 55%, rgb(24, 52, 102) 75%, rgb(41, 82, 138) 100%',
+  kompass: 'rgb(11, 32, 77) 0%, rgb(11, 30, 73) 20%, rgb(10, 29, 71) 32%, rgb(9, 28, 70) 40%, rgb(6, 20, 55) 55%, rgb(24, 52, 100) 75%, rgb(40, 79, 136) 100%',
+  leer: 'rgb(12, 33, 78) 0%, rgb(12, 31, 73) 20%, rgb(10, 29, 71) 32%, rgb(9, 28, 70) 40%, rgb(6, 20, 54) 55%, rgb(27, 59, 110) 75%, rgb(40, 79, 136) 100%',
+};
+const hell = motiv === 'gabelung' || motiv === 'zeitungen';
+---
+<section class:list={['held', { hell, ganz }]} style={`--grund:linear-gradient(${verlauf[motiv]})`}>
+  <img class="motiv" src={`/premium/motiv-${motiv}.webp`} alt="" width="1120" height="930" fetchpriority="high" />
+  <div><slot /></div>
+</section>

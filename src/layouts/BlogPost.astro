@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from './BaseLayout.astro';
 import SocialCTA from '../components/SocialCTA.astro';
 
@@ -18,88 +18,47 @@ const displayCategory = categoryLabels[frontmatter.category] || frontmatter.cate
 ---
 
 <BaseLayout shareImage={frontmatter.image} pageTitle={frontmatter.title} description={frontmatter.description}>
-  <article class="max-w-3xl mx-auto px-4 py-12">
-    
-    <header class="mb-10 text-center">
-      <span class="inline-block bg-[#F5EBD4] text-[#735017] text-base font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4">
-        {displayCategory}
-      </span>
-
-      <h1 class="text-3xl md:text-4xl font-bold text-[#0C1A31] mb-6 font-heading leading-tight">
-        {frontmatter.title}
-      </h1>
-
-      <div class="flex flex-wrap justify-center gap-4 text-base text-[#37425A]">
+  <article>
+    <header class="schrift">
+      <p class="zeile">{displayCategory}</p>
+      <h1>{frontmatter.title}</h1>
+      <p class="autor">
         <span>{new Date(frontmatter.date).toLocaleDateString('de-AT')}</span>
         <span>•</span>
         <span>{frontmatter.author}</span>
         <span>•</span>
         <span>{readingTime} Min. Lesezeit</span>
-      </div>
+      </p>
     </header>
 
-    {frontmatter.image && (
-      <div class="mb-10 w-full">
-        <img 
-          src={frontmatter.image} 
-          alt={frontmatter.title}
-          class="mx-auto rounded-lg max-w-full max-h-[75vh] h-auto object-contain"
-          loading="eager"
-        />
+    <div class="artikel">
+      {frontmatter.image && <img class="titelbild" src={frontmatter.image} alt={frontmatter.title} loading="eager" />}
+
+      {frontmatter.video && <iframe class="film" src={frontmatter.video} title={frontmatter.title} allowfullscreen loading="lazy"></iframe>}
+
+      <div class="fliess prose">
+        <slot />
       </div>
-    )}
 
-    {frontmatter.video && (
-      <div class="aspect-video mb-10 rounded-xl overflow-hidden shadow-md">
-        <iframe 
-          src={frontmatter.video}
-          class="w-full h-full"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
-      </div>
-    )}
-
-    <div class="prose prose-lg prose-slate max-w-none text-[#0C1A31]
-                prose-headings:font-heading prose-headings:text-[#0C1A31]
-                prose-a:text-[#735017] prose-img:rounded-xl">
-      <slot />
-    </div>
-
-    <div class="mt-16 pt-8 border-t-2 border-gray-100">
-      <div class="bg-gradient-to-r from-[#0C1A31] to-[#0C1A31]/90 rounded-xl p-6 text-white shadow-lg md:flex md:items-center md:justify-between">
-        <div class="mb-4 md:mb-0 md:mr-6">
-          <h3 class="text-lg font-bold mb-2 font-heading">Mein Tipp:</h3>
-          <p class="text-sm text-gray-200">
-            Abonniere den <strong>KI im Puls</strong> Newsletter. Du bekommst professionelle Workflows, 
-            praxisnahe Tools und klare Hintergrundinformationen – vieles abseits des Hypes.
-          </p>
-        </div>
-        <a 
-          href="/abonnieren" 
-          class="inline-block px-6 py-3 bg-brand-gold text-brand-navy text-sm font-bold rounded-lg hover:underline transition-colors whitespace-nowrap shadow-md"
-        >
-          Hier anmelden
-        </a>
-      </div>
-    </div>
-
-    <div class="mt-8">
-      <div class="bg-gray-50 rounded-xl p-6 border-l-4 border-[#735017]">
-        <p class="text-[#0C1A31] text-sm">
-          <strong>Falls du mehr zu mir und meinem Weg erfahren willst</strong> – und warum gerade ich diesen Artikel schreibe – 
-          <a href="/ueber-mich" class="text-[#735017] font-semibold hover:underline">lies hier meine Geschichte (Über mich)</a>
+      <div class="nutzen tipp">
+        <h3>Mein Tipp:</h3>
+        <p>
+          Abonniere den <strong>KI im Puls</strong> Newsletter. Du bekommst professionelle Workflows,
+          praxisnahe Tools und klare Hintergrundinformationen – vieles abseits des Hypes.
         </p>
+        <a href="/abonnieren" class="knopf">Hier anmelden</a>
       </div>
-    </div>
 
-    <div class="mt-10">
-      <SocialCTA 
+      <p class="herkunft">
+        <strong>Falls du mehr zu mir und meinem Weg erfahren willst</strong> – und warum gerade ich diesen Artikel schreibe –
+        <a href="/ueber-mich">lies hier meine Geschichte (Über mich)</a>
+      </p>
+
+      <SocialCTA
         linkedin={frontmatter.linkedin}
         instagram={frontmatter.instagram}
         x={frontmatter.x}
       />
     </div>
-
   </article>
 </BaseLayout>

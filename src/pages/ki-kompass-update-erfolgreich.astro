@@ -1,52 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Held from '../components/Held.astro';
 ---
 
 <BaseLayout 
   pageTitle="KI Kompass Update erfolgreich aktiviert | David Mirga" 
   description="Deine Anmeldung zum KI Kompass Update war erfolgreich."
 >
-  <section class="py-20 min-h-screen flex items-center bg-slate-50">
-    <div class="container mx-auto px-4 max-w-2xl text-center">
-      
-      <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-100 mb-8">
-        <svg class="h-10 w-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-        </svg>
-      </div>
-
-      <span class="inline-block py-1 px-3 rounded bg-[#0C1A31]/5 text-[#0C1A31] font-bold text-sm mb-4 border border-[#0C1A31]/10">
-        🧭 KI Kompass
-      </span>
-
-      <h1 class="text-4xl md:text-5xl font-heading font-black text-[#0C1A31] mb-6">
-        Update erfolgreich aktiviert
-      </h1>
-
-      <p class="text-xl text-slate-600 leading-relaxed mb-8">
-        Ab sofort erhältst du ausgewählte KI-Themen direkt in dein Postfach.<br>
-        <strong>Kritisch, strategisch, praxisnah.</strong>
-      </p>
-
-      <div class="bg-white rounded-2xl shadow-lg p-8 border border-slate-100 mb-8">
-        <p class="text-slate-600 mb-6">
-          Dein erster Kompass-Eintrag kommt bald. In der Zwischenzeit:
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/" class="px-6 py-3 bg-[#0C1A31] text-white font-bold rounded hover:bg-[#0C1A31] transition-all">
-            Zur Startseite
-          </a>
-          <a href="/ueber-mich" class="px-6 py-3 border-2 border-[#0C1A31] text-[#0C1A31] font-bold rounded hover:bg-[#0C1A31] hover:text-white transition-all">
-            Über mich
-          </a>
-        </div>
-      </div>
-
-      <p class="text-sm text-slate-400">
-        Fragen? Schreib mir auf 
-        <a href="https://www.linkedin.com/in/david-mirga-ki-manager/" target="_blank" rel="noopener" class="underline hover:text-[#0C1A31]">LinkedIn</a>
-      </p>
-
-    </div>
-  </section>
+  <Held motiv="umschlag" ganz>
+    <p class="zeile">KI Kompass</p>
+    <h1>Update erfolgreich aktiviert</h1>
+    <p class="lead">Ab sofort erhältst du ausgewählte KI-Themen direkt in dein Postfach.<br><strong>Kritisch, strategisch, praxisnah.</strong></p>
+<p class="lead">Dein erster Kompass-Eintrag kommt bald. In der Zwischenzeit:</p>
+    <p class="knoepfe"><a href="/" class="knopf">Zur Startseite</a><a href="/ueber-mich" class="knopf leise">Über mich</a></p>
+<p class="lead">Fragen? Schreib mir auf <a href="https://www.linkedin.com/in/david-mirga-ki-manager/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+  </Held>
 </BaseLayout>

@@ -3,161 +3,102 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout pageTitle="Datenschutz" noIndex={true}>
-  
-  <section class="min-h-screen py-8 bg-gradient-to-b from-brand-navy to-brand-navy/95 flex justify-center items-start">
-    <div class="container max-w-3xl px-4 py-8 mx-auto">
-      
-      <!-- Hero Box -->
-      <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 mb-8">
-        <h1 class="text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-4">
-          Datenschutzerklärung
-        </h1>
-        <p class="text-sm text-slate-500">
-          Stand: November 2025
-        </p>
-      </div>
-
-      <!-- Datenschutz auf einen Blick -->
-      <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 mb-8">
-        <h2 class="text-2xl font-heading font-bold text-brand-navy mb-4">
-          1. Datenschutz auf einen Blick
-        </h2>
-        
-        <div class="space-y-4 text-slate-700 leading-relaxed">
-          <div>
-            <h3 class="text-lg font-bold text-brand-navy mb-2">Allgemeine Hinweise</h3>
-            <p>
-              Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-lg font-bold text-brand-navy mb-2">Wer ist verantwortlich für die Datenerfassung?</h3>
-            <p>
-              Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hosting -->
-      <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 mb-8">
-        <h2 class="text-2xl font-heading font-bold text-brand-navy mb-4">
-          2. Hosting (Vercel)
-        </h2>
-        
-        <div class="text-slate-700 leading-relaxed space-y-4">
-          <p>
-            Diese Website wird gehostet bei <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA 91789, USA.
-          </p>
-          <p>
-            Vercel erfasst in sog. Logfiles folgende Daten, um die Sicherheit und Stabilität zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO):
-          </p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li>IP-Adresse</li>
-            <li>Browsertyp und -version</li>
-            <li>Betriebssystem</li>
-            <li>Referrer URL</li>
-            <li>Datum und Uhrzeit der Anfrage</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Plugins und Tools -->
-      <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 mb-8">
-        <h2 class="text-2xl font-heading font-bold text-brand-navy mb-4">
-          3. Plugins und Tools
-        </h2>
-        
-        <div class="text-slate-700 leading-relaxed">
-          <h3 class="text-lg font-bold text-brand-navy mb-2">Tally (Formular-Tool)</h3>
-          <p>
-            Diese Website nutzt Tally für die Verarbeitung von Formulareingaben (Kontaktformular und Qualifikations-Funnel).
-          </p>
-          <p class="mt-4">
-            Anbieter: Tally, Belgien<br>
-            Website: <a href="https://tally.so" target="_blank" rel="noopener noreferrer" class="text-brand-navy hover:text-brand-red font-semibold underline">tally.so</a>
-          </p>
-          <p class="mt-4">
-            Wenn Sie ein Formular auf dieser Website ausfüllen, werden Ihre Daten an Tally übertragen und dort gespeichert. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Kontaktaufnahme).
-          </p>
-          <p class="mt-4">
-            Weitere Informationen: <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-brand-navy hover:text-brand-red font-semibold underline">Tally Datenschutzerklärung</a>
-          </p>
-        </div>
-      </div>
-
-      <!-- Reichweitenmessung -->
-      <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 mb-8">
-        <h2 class="text-2xl font-heading font-bold text-brand-navy mb-4">
-          3a. Reichweitenmessung ohne Cookies
-        </h2>
-
-        <div class="text-slate-700 leading-relaxed">
-          <h3 class="text-lg font-bold text-brand-navy mb-2">Umami (Besucherstatistik)</h3>
-          <p>
-            Um zu verstehen, welche Inhalte gelesen werden, nutzt diese Website Umami Cloud mit Datenspeicherung in der EU. Umami setzt keine Cookies und speichert nichts auf Ihrem Gerät. Erfasst werden anonym: aufgerufene Seite, Herkunftsseite (z. B. Google oder LinkedIn), Land, Gerätetyp, Browser, Besuchsdauer und Klicks auf ausgewählte Links und Schaltflächen. Ihre IP-Adresse wird nicht gespeichert, und es wird kein Profil über andere Websites hinweg gebildet. Wenn Ihr Browser „Do Not Track“ sendet, wird nichts erfasst.
-          </p>
-          <p class="mt-4 italic">
-            Anmerkung von mir zum besseren Verständnis: Ich nutze das, damit ich weiß, was auf der Website öfter angeklickt wird. Das zeigt mir, in welche Richtung ich Sachen auf der Website verbessern soll und was ich weglassen kann.
-          </p>
-          <p class="mt-4">
-            Anbieter: Umami Software, Inc.<br>
-            Website: <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer" class="text-brand-navy hover:text-brand-red font-semibold underline">umami.is/privacy</a>
-          </p>
-          <p class="mt-4">
-            Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer datensparsamen Auswertung der Nutzung dieser Website).
-          </p>
-
-          <h3 class="text-lg font-bold text-brand-navy mb-2 mt-6">Vercel Speed Insights (Ladezeit)</h3>
-          <p>
-            Vercel misst anonym, wie schnell die Seiten bei Besuchern laden (z. B. Ladezeit, Gerätetyp). Es werden keine Cookies gesetzt und keine Besucher wiedererkannt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen, funktionierenden Website).
-          </p>
-        </div>
-      </div>
-
-      <!-- Ihre Rechte -->
-      <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 mb-8">
-        <h2 class="text-2xl font-heading font-bold text-brand-navy mb-4">
-          4. Ihre Rechte
-        </h2>
-        
-        <div class="text-slate-700 leading-relaxed">
-          <p class="mb-4">
-            Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:
-          </p>
-          <ul class="list-disc pl-5 space-y-2">
-            <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
-            <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
-            <li>Recht auf Löschung (Art. 17 DSGVO)</li>
-            <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-            <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
-            <li>Widerspruchsrecht (Art. 21 DSGVO)</li>
-            <li>Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO)</li>
-          </ul>
-          <p class="mt-4">
-            Für Anfragen wenden Sie sich bitte an: kontakt [at] kilexikon [punkt] com
-          </p>
-        </div>
-      </div>
-
-      <!-- Cookies -->
-      <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8">
-        <h2 class="text-2xl font-heading font-bold text-brand-navy mb-4">
-          5. Cookies
-        </h2>
-        
-        <div class="text-slate-700 leading-relaxed">
-          <p>
-            Diese Website verwendet nur technisch notwendige Cookies für die Cookie-Consent-Funktion. Es werden keine Marketing- oder Tracking-Cookies eingesetzt.
-          </p>
-          <p class="mt-4">
-            Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Einhaltung rechtlicher Vorgaben).
-          </p>
-        </div>
-      </div>
-
-    </div>
+  <section class="schrift"><h1>Datenschutzerklärung</h1></section>
+  <section class="lesen recht">
+    <p>
+    Stand: November 2025
+    </p>
+    <h2>
+    1. Datenschutz auf einen Blick
+    </h2>
+    <h3>Allgemeine Hinweise</h3>
+    <p>
+    Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen.
+    </p>
+    <h3>Wer ist verantwortlich für die Datenerfassung?</h3>
+    <p>
+    Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.
+    </p>
+    <h2>
+    2. Hosting (Vercel)
+    </h2>
+    <p>
+    Diese Website wird gehostet bei <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA 91789, USA.
+    </p>
+    <p>
+    Vercel erfasst in sog. Logfiles folgende Daten, um die Sicherheit und Stabilität zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO):
+    </p>
+    <ul>
+    <li>IP-Adresse</li>
+    <li>Browsertyp und -version</li>
+    <li>Betriebssystem</li>
+    <li>Referrer URL</li>
+    <li>Datum und Uhrzeit der Anfrage</li>
+    </ul>
+    <h2>
+    3. Plugins und Tools
+    </h2>
+    <h3>Tally (Formular-Tool)</h3>
+    <p>
+    Diese Website nutzt Tally für die Verarbeitung von Formulareingaben (Kontaktformular und Qualifikations-Funnel).
+    </p>
+    <p>
+    Anbieter: Tally, Belgien<br>
+    Website: <a href="https://tally.so" target="_blank" rel="noopener noreferrer">tally.so</a>
+    </p>
+    <p>
+    Wenn Sie ein Formular auf dieser Website ausfüllen, werden Ihre Daten an Tally übertragen und dort gespeichert. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Kontaktaufnahme).
+    </p>
+    <p>
+    Weitere Informationen: <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer">Tally Datenschutzerklärung</a>
+    </p>
+    <h2>
+    3a. Reichweitenmessung ohne Cookies
+    </h2>
+    <h3>Umami (Besucherstatistik)</h3>
+    <p>
+    Um zu verstehen, welche Inhalte gelesen werden, nutzt diese Website Umami Cloud mit Datenspeicherung in der EU. Umami setzt keine Cookies und speichert nichts auf Ihrem Gerät. Erfasst werden anonym: aufgerufene Seite, Herkunftsseite (z. B. Google oder LinkedIn), Land, Gerätetyp, Browser, Besuchsdauer und Klicks auf ausgewählte Links und Schaltflächen. Ihre IP-Adresse wird nicht gespeichert, und es wird kein Profil über andere Websites hinweg gebildet. Wenn Ihr Browser „Do Not Track“ sendet, wird nichts erfasst.
+    </p>
+    <p>
+    Anmerkung von mir zum besseren Verständnis: Ich nutze das, damit ich weiß, was auf der Website öfter angeklickt wird. Das zeigt mir, in welche Richtung ich Sachen auf der Website verbessern soll und was ich weglassen kann.
+    </p>
+    <p>
+    Anbieter: Umami Software, Inc.<br>
+    Website: <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">umami.is/privacy</a>
+    </p>
+    <p>
+    Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer datensparsamen Auswertung der Nutzung dieser Website).
+    </p>
+    <h3>Vercel Speed Insights (Ladezeit)</h3>
+    <p>
+    Vercel misst anonym, wie schnell die Seiten bei Besuchern laden (z. B. Ladezeit, Gerätetyp). Es werden keine Cookies gesetzt und keine Besucher wiedererkannt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen, funktionierenden Website).
+    </p>
+    <h2>
+    4. Ihre Rechte
+    </h2>
+    <p>
+    Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:
+    </p>
+    <ul>
+    <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+    <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+    <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+    <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+    <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+    <li>Widerspruchsrecht (Art. 21 DSGVO)</li>
+    <li>Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO)</li>
+    </ul>
+    <p>
+    Für Anfragen wenden Sie sich bitte an: kontakt [at] kilexikon [punkt] com
+    </p>
+    <h2>
+    5. Cookies
+    </h2>
+    <p>
+    Diese Website verwendet nur technisch notwendige Cookies für die Cookie-Consent-Funktion. Es werden keine Marketing- oder Tracking-Cookies eingesetzt.
+    </p>
+    <p>
+    Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Einhaltung rechtlicher Vorgaben).
+    </p>
   </section>
-
 </BaseLayout>

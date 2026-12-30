@@ -43,12 +43,14 @@ export default function AlltagCheck({ children }: { children?: ReactNode }) {
 
   if (view === 'start') {
     return (
-      <div className="quiz-panel alltag-quiz">
-        {children}
-        <h2>So läuft der Check ab</h2>
-        <p>15 Fragen in drei Stufen. Nach jeder Antwort bekommst du eine kurze Erklärung. Am Ende siehst du deine Stärken und einen passenden nächsten Schritt.</p>
-        <p className="alltag-levels">{levels.join(' · ')}</p>
-        <button type="button" className="editorial-button editorial-button-primary" onClick={start}>Alltagscheck starten</button>
+      <div className="quiz quiz-start">
+        <div>
+          {children}
+          <h2>So läuft der Check ab</h2>
+          <p>15 Fragen in drei Stufen. Nach jeder Antwort bekommst du eine kurze Erklärung. Am Ende siehst du deine Stärken und einen passenden nächsten Schritt.</p>
+          <button type="button" className="knopf" onClick={start}>Alltagscheck starten</button>
+        </div>
+        <ol className="stufen">{levels.map(level => <li key={level}>{level}</li>)}</ol>
       </div>
     );
   }
@@ -72,7 +74,7 @@ export default function AlltagCheck({ children }: { children?: ReactNode }) {
       : topics[nextTopic.topic];
 
     return (
-      <div className="quiz-panel alltag-quiz">
+      <div className="quiz quiz-panel alltag-quiz">
         <h2 ref={heading} tabIndex={-1}>Dein Ergebnis</h2>
         <p><strong>{correctTotal} von {questions.length} richtig</strong></p>
         {highest > lowest && <p>Hier warst du am stärksten. {strengths.join(' · ')}</p>}
@@ -80,14 +82,14 @@ export default function AlltagCheck({ children }: { children?: ReactNode }) {
           {scores.map(score => <li key={score.topic}><span>{topics[score.topic].label}</span><strong>{score.correct} / {score.total}</strong></li>)}
         </ul>
         <p>{correctTotal === questions.length ? 'Lust auf einen ganzen Fall?' : 'Hier kannst du als Nächstes üben.'}</p>
-        <a className="editorial-link" href={'https://www.caie.at/kurs/' + recommendation.path} target="_blank" rel="noopener noreferrer">{recommendation.lesson} <span aria-hidden="true">↗</span></a>
-        <button type="button" className="editorial-button alltag-retry" onClick={start}>Check wiederholen</button>
+        <a className="quiz-link" href={'https://www.caie.at/kurs/' + recommendation.path} target="_blank" rel="noopener noreferrer">{recommendation.lesson} <span aria-hidden="true">↗</span></a>
+        <button type="button" className="knopf rand" onClick={start}>Check wiederholen</button>
       </div>
     );
   }
 
   return (
-    <div className="quiz-panel alltag-quiz">
+    <div className="quiz quiz-panel alltag-quiz">
       <div className="alltag-progress-label"><span>Frage {index + 1} von {questions.length}</span><span>{question.level}</span></div>
       <progress aria-label="Fortschritt" value={index + Number(confirmed)} max={questions.length} />
       <form onSubmit={confirm}>
@@ -107,12 +109,12 @@ export default function AlltagCheck({ children }: { children?: ReactNode }) {
         {confirmed ? (
           <div className="alltag-feedback" tabIndex={-1} ref={feedback}>
             <p><strong>{selected === question.correct ? 'Richtig.' : 'Hier ist die bessere Wahl.'}</strong> {question.feedback}</p>
-            <button type="button" className="editorial-button editorial-button-primary" onClick={next}>
+            <button type="button" className="knopf tief" onClick={next}>
               {index + 1 === questions.length ? 'Ergebnis ansehen' : 'Nächste Frage'}
             </button>
           </div>
         ) : (
-          <button type="submit" className="editorial-button editorial-button-primary" disabled={selected === null}>Antwort prüfen</button>
+          <button type="submit" className="knopf tief" disabled={selected === null}>Antwort prüfen</button>
         )}
       </form>
     </div>

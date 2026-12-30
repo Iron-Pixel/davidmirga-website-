@@ -1,55 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Held from '../components/Held.astro';
 ---
 
 <BaseLayout 
   pageTitle="KI-Updates abonnieren | David Mirga" 
   description="Erhalte praxisnahe KI-Tipps direkt in dein Postfach. Kein Spam, nur Mehrwert."
 >
-  <section class="py-20 min-h-screen flex items-center bg-slate-50">
-    <div class="container mx-auto px-4 max-w-2xl">
-      
-      <div class="text-center mb-10">
-        <span class="inline-block py-1 px-3 rounded bg-[#0C1A31]/5 text-[#0C1A31] font-bold text-sm mb-4 border border-[#0C1A31]/10">
-          📬 KI im Puls
-        </span>
-        <h1 class="text-4xl md:text-5xl font-heading font-black text-[#0C1A31] mb-6">
-          Dein KI-Update
-        </h1>
-        <p class="text-xl text-slate-600 leading-relaxed">
-          Ausgewählte KI-Themen im 360°-Blick: <br>
-          <strong>kritisch, strategisch, praxisnah.</strong>
-        </p>
-      </div>
-
-      <!-- Brevo Formular -->
-      <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-slate-100">
-        <iframe 
-          width="100%" 
-          height="520" 
-          src="https://a57da0ee.sibforms.com/serve/MUIFAEdLZm7CA6n0YLiGS-nW3zfkQZv66-hSbgw0t4qHBwUisX0bke4SmRUGpju3duMa6EQRUV1IGcjDAzlkOex0r0I6ttjMmVGDrgM8uWazzOPHuVMlmgBiwkIvmJx52irLFFKUkxkmnsFlliwKtaLfTWPqaW0c9qaildQno5dWUYpGbg4zfOJQzNb2C1pMJ4l_dPDf0TJbuHz-tw==" 
-          frameborder="0" 
-          scrolling="auto" 
-          allowfullscreen 
-          style="display: block; margin-left: auto; margin-right: auto; max-width: 100%; border-radius: 8px;">
-        </iframe>
-      </div>
-
-      <div class="mt-8 pt-8 text-center opacity-80">
-        <p class="text-sm text-slate-600 mb-4 font-semibold uppercase tracking-wide">
-          Das erwartet dich:
-        </p>
-        <div class="flex flex-col md:flex-row justify-center gap-2 md:gap-6 text-sm text-slate-600">
-          <span class="flex items-center justify-center gap-2">✓ KI-Strategien statt Hype</span>
-          <span class="flex items-center justify-center gap-2">✓ Updates zum AI Act</span>
-          <span class="flex items-center justify-center gap-2">✓ Exklusives Wissen</span>
-        </div>
-        <p class="text-xs text-slate-400 text-center mt-6 leading-relaxed">
-          🔒 Deine Daten bleiben sicher. Kein Spam. Abmeldung jederzeit möglich.<br>
-          <a href="/datenschutz" class="underline hover:text-[#0C1A31]">Datenschutzerklärung</a>
-        </p>
-      </div>
-
-    </div>
-  </section>
+  <Held motiv="umschlag">
+    <p class="zeile">KI im Puls</p>
+    <h1>Dein KI-Update</h1>
+    <p class="lead">Ausgewählte KI-Themen im 360°-Blick:<br><strong>kritisch, strategisch, praxisnah.</strong></p>
+  </Held>
+<section class="anmelden">
+    <div class="formular"><iframe src="https://a57da0ee.sibforms.com/serve/MUIFAEdLZm7CA6n0YLiGS-nW3zfkQZv66-hSbgw0t4qHBwUisX0bke4SmRUGpju3duMa6EQRUV1IGcjDAzlkOex0r0I6ttjMmVGDrgM8uWazzOPHuVMlmgBiwkIvmJx52irLFFKUkxkmnsFlliwKtaLfTWPqaW0c9qaildQno5dWUYpGbg4zfOJQzNb2C1pMJ4l_dPDf0TJbuHz-tw==" height="520" title="Anmeldeformular"></iframe></div>
+    <div>
+    <h2>Das erwartet dich:</h2>
+    <ul class="punkte">
+    <li>KI-Strategien statt Hype</li>
+    <li>Updates zum AI Act</li>
+    <li>Exklusives Wissen</li></ul>
+<p>Deine Daten bleiben sicher. Kein Spam. Abmeldung jederzeit möglich.</p>
+    <p class="links"><a href="/datenschutz">Datenschutzerklärung</a></p></div></section>
 </BaseLayout>

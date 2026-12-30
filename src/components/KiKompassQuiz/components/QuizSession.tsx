@@ -81,13 +81,13 @@ const QuizSession: React.FC<QuizSessionProps> = ({ questions, onComplete, onExit
       {isAnswered ? (
         <div className="quiz-feedback">
           <div className="quiz-tip">
-            <p className="font-semibold text-[#0C1A31] text-lg mb-2">Tipp</p>
-            <p className="text-lg leading-relaxed">{question.feedback[selected ?? 0]}</p>
+            <p><strong>Tipp</strong></p>
+            <p>{question.feedback[selected ?? 0]}</p>
           </div>
           <button
             onClick={next}
             {...(isLast ? { 'data-umami-event': 'KI-Check fertig' } : {})}
-            className="editorial-button editorial-button-primary quiz-next-button"
+            className="knopf tief"
           >
             {isLast ? 'Zum Ergebnis →' : 'Nächste Frage →'}
           </button>

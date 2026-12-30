@@ -33,24 +33,18 @@ export default function App({ children }: { children?: ReactNode }) {
   };
 
   return (
-    <div ref={app} id="ki-check-app" data-view={view} className="scroll-mt-24 text-[#0C1A31]">
+    <div ref={app} id="ki-check-app" data-view={view} className="quiz">
       {view === 'start' && (
-        <div className="quiz-panel quiz-start">
-          {children}
-          <p className="quiz-kicker">
-            {STATUS_QUESTIONS.length} Fragen · ca. 2 Minuten
-          </p>
-          <h2 className="quiz-start-title">
-            Wo steht dein Unternehmen bei KI?
-          </h2>
-          <button
-            onClick={start}
-            data-umami-event="KI-Check Start"
-            className="editorial-button editorial-button-primary quiz-start-button"
-          >
-            Check starten <span aria-hidden="true">→</span>
-          </button>
-          <p className="quiz-start-summary">
+        <div className="quiz-start">
+          <div>
+            {children}
+            <p className="zeile">{STATUS_QUESTIONS.length} Fragen · ca. 2 Minuten</p>
+            <h2>Wo steht dein Unternehmen bei KI?</h2>
+            <button onClick={start} data-umami-event="KI-Check Start" className="knopf tief">
+              Check starten <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p>
             Du beantwortest 10 Fragen zu Strategie, Daten, Sicherheit und Team. Am Ende siehst du, auf welcher von fünf Stufen dein Unternehmen steht und was ein sinnvoller nächster Schritt ist. Ohne Anmeldung.
           </p>
         </div>

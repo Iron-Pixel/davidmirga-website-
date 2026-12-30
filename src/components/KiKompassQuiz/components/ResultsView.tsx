@@ -67,7 +67,7 @@ const ResultsView: React.FC<ResultsViewProps> = ({ answers, maxPoints, onRetry }
             href={info.link.href}
             {...(info.link.external ? { target: '_blank', rel: 'noopener' } : {})}
             data-umami-event={`KI-Check weiter Stufe ${stage}`}
-            className="editorial-button editorial-button-primary"
+            className="knopf tief"
           >
             {info.link.label} <span aria-hidden="true">{info.link.external ? '↗' : '→'}</span>
           </a>

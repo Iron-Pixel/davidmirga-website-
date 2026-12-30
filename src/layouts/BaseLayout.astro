@@ -1,5 +1,6 @@
 ﻿---
 import '../styles/global.css';
+import '../styles/premium.css';
 import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
@@ -8,7 +9,6 @@ interface Props {
   description?: string;
   canonical?: string;
   noIndex?: boolean;
-  home?: boolean;
   type?: 'website' | 'article' | 'profile';
 }
 
@@ -16,7 +16,6 @@ const {
   pageTitle,
   description = "David Mirga – Diplomierter KI-Manager aus Wien. Autor des ersten deutschsprachigen KI-Lexikons und 4 Fachbüchern. KI verständlich erklärt, ohne Bullshit.",
   noIndex = false,
-  home = false,
   type = 'website'
 } = Astro.props;
 const shareImage = new URL(Astro.props.shareImage || '/images/David-Mirga.jpg', 'https://www.davidmirga.com/').href;
@@ -32,6 +31,7 @@ const navigation: { href: string; label: string; external?: boolean }[] = [
   { href: '/ueber-mich', label: 'Über mich' },
 ];
 const activePage = Astro.url.pathname.replace(/\/$/, '');
+const isActive = (href: string) => activePage === href || activePage.startsWith(href + '/');
 const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url.href);
 ---
 
@@ -47,7 +47,7 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
   <link rel="manifest" href="/site.webmanifest">
   <link rel="shortcut icon" href="/favicon.ico">
 
-  <meta name="theme-color" content="#0C1A31" />
+  <meta name="theme-color" content="#020B25" />
   
   <title>{pageTitle} | David Mirga</title>
   <meta name="description" content={description} />
@@ -92,79 +92,63 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
   <script is:inline defer src="/_vercel/speed-insights/script.js"></script>
   </>}
 </head>
-<body class:list={['rp-page antialiased flex flex-col min-h-full font-sans', { 'rp-home': home }]}>
-  
-  <a class="site-skip" href="#inhalt">Zum Inhalt</a>
-  <header class="site-head">
-    <div class="site-head-inner">
-      <a href="/" class="site-wordmark">David Mirga<span>KI mit Ruhepuls</span></a>
-      <nav class="site-nav" aria-label="Hauptnavigation">
-        {navigation.map(({ href, label, external }) => (
-          <a href={href} aria-current={activePage === href ? 'page' : undefined}
-            target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
-            data-umami-event={external ? 'Sprechstunde Menue' : undefined}>
-            {label}{external && <span aria-hidden="true"> ↗</span>}
-          </a>
-        ))}
+<body class="rp-page">
+
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="kopf">
+    <a href="/">David Mirga <span>KI mit Ruhepuls</span></a>
+    <nav class="breit" aria-label="Hauptnavigation">
+      {navigation.map(({ href, label, external }) => (
+        <a href={href} aria-current={isActive(href) ? 'page' : undefined}
+          target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
+          data-umami-event={external ? 'Sprechstunde Menue' : undefined}>{label}{external && <span aria-hidden="true">&nbsp;↗</span>}</a>
+      ))}
+      <a class="kontakt" href="/#kontakt">Kontakt</a>
+    </nav>
+    <details class="schmal">
+      <summary>Menü</summary>
+      <nav aria-label="Handymenü">
+      {[...navigation, { href: '/#kontakt', label: 'Kontakt', external: false }].map(({ href, label, external }) => (
+        <a href={href} aria-current={isActive(href) ? 'page' : undefined}
+          target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
+          data-umami-event={external ? 'Sprechstunde Handy-Menue' : undefined}>{label}{external && <span aria-hidden="true">&nbsp;↗</span>}</a>
+      ))}
       </nav>
-      <a class="site-head-contact" href="/#kontakt">Kontakt</a>
-      <details class="site-mobile-nav">
-        <summary>Menü <span aria-hidden="true"></span></summary>
-        <nav aria-label="Handymenü">
-          {[...navigation, { href: '/#kontakt', label: 'Kontakt' }].map(({ href, label, external }) => (
-            <a href={href} aria-current={activePage === href ? 'page' : undefined}
-              target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
-              data-umami-event={external ? 'Sprechstunde Handy-Menue' : undefined}>
-              {label}{external && <span aria-hidden="true"> ↗</span>}
-            </a>
-          ))}
-        </nav>
-      </details>
-    </div>
+    </details>
   </header>
 
-  <main id="inhalt" class="site-main flex-grow" tabindex="-1">
+  <main id="inhalt" tabindex="-1">
     <slot />
   </main>
   
-  <footer class="site-foot border-t border-white/20 pt-14 pb-10 mt-0">
-    <div class="container mx-auto max-w-6xl px-6 md:px-10">
-      <div class="grid gap-10 md:grid-cols-12">
-        <div class="md:col-span-5">
-          <p class="font-serif text-2xl text-brand-white mb-2">David Mirga</p>
-          <p class="text-base text-brand-white mb-5">Wien, Österreich</p>
-
-        </div>
-        <div class="md:col-span-2 flex flex-col gap-3 text-base">
-          <p class="font-semibold text-brand-white">Über mich</p>
-          <a href="/ueber-mich" class="text-brand-white hover:text-brand-gold transition-colors">Werdegang</a>
-          <a href="/presse" class="text-brand-white hover:text-brand-gold transition-colors">Presse</a>
-          <a href="/#kontakt" class="text-brand-white hover:text-brand-gold transition-colors">Kontakt</a>
-        </div>
-        <div class="md:col-span-3 flex flex-col gap-3 text-base">
-          <p class="font-semibold text-brand-white">Inhalte</p>
-          <a href="/ki-presse-news" class="text-brand-white hover:text-brand-gold transition-colors">KI Presse News</a>
-          <a href="/blog" class="text-brand-white hover:text-brand-gold transition-colors">Blog</a>
-          <a href="/abonnieren" class="text-brand-white hover:text-brand-gold transition-colors">Abonnieren</a>
-          <a href="/ki-check" class="text-brand-white hover:text-brand-gold transition-colors">KI-Check</a>
-          <a href="/downloads/ki-kompass" class="text-brand-white hover:text-brand-gold transition-colors">Downloads</a>
-        </div>
-        <div class="md:col-span-2 flex flex-col gap-3 text-base">
-          <p class="font-semibold text-brand-white">Rechtliches</p>
-          <a href="/impressum" class="text-brand-white hover:text-brand-gold transition-colors">Impressum</a>
-          <a href="/datenschutz" class="text-brand-white hover:text-brand-gold transition-colors">Datenschutz</a>
-        </div>
-      </div>
-      <div class="mt-12 pt-6 border-t border-white/20 flex flex-col gap-2 text-base text-brand-white">
-        <span>&copy; {new Date().getFullYear()} David Mirga · Wien</span>
-      </div>
-    </div>
+  <footer class="ende">
+    <div><p class="name">David Mirga</p><p>Wien, Österreich</p></div>
+    <nav aria-label="Über mich">
+      <p>Über mich</p>
+      <a href="/ueber-mich">Werdegang</a>
+      <a href="/presse">Presse</a>
+      <a href="/#kontakt">Kontakt</a>
+    </nav>
+    <nav aria-label="Inhalte">
+      <p>Inhalte</p>
+      <a href="/ki-presse-news">KI Presse News</a>
+      <a href="/blog">Blog</a>
+      <a href="/abonnieren">Abonnieren</a>
+      <a href="/ki-check">KI-Check</a>
+      <a href="/downloads/ki-kompass">Downloads</a>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <p>Rechtliches</p>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </nav>
+    <p class="copy">&copy; {new Date().getFullYear()} David Mirga · Wien</p>
   </footer>
   
   <CookieBanner />
   
   <script>
-    const menu = document.querySelector<HTMLDetailsElement>('.site-mobile-nav');
+    const menu = document.querySelector<HTMLDetailsElement>('details.schmal');
     menu?.addEventListener('click', (event) => {
       if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
     });

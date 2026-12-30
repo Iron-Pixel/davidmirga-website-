@@ -65,15 +65,15 @@ const asset = `/ruhepuls/${slug}`;
   }
 </script>
 <style>
-  .gm-reel { width: min(100%, 19rem); margin-inline: auto; }
+  .gm-reel { width: 100%; max-width: 300px; margin: 0; }
   .gm-reel-preview, .gm-reel-video {
     display: block;
     position: relative;
     width: 100%;
     height: auto;
     aspect-ratio: 9 / 16;
-    border: 1px solid rgba(251,246,233,.42);
-    border-radius: .5rem;
+    border: 0;
+    border-radius: 22px 22px 22px 0;
     overflow: hidden;
     background: var(--rp-ink);
   }
