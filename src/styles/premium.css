@@ -691,12 +691,16 @@ body {
 .chat>div {
   padding: clamp(56px,7vw,104px) var(--innen) clamp(56px,7vw,104px) clamp(28px,5vw,72px);
 }
+.chat h2+p {
+  margin-top: 16px;
+}
 .chat .blase {
   margin: 28px 0 44px;
   max-width: none;
 }
 .chat .paar {
-  margin: 6px 0 16px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr));
+  margin: 18px 0 16px;
 }
 .paar dt {
   font-weight: 700;
