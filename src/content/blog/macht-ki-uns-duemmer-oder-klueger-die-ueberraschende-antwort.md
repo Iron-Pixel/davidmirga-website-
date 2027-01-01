@@ -68,7 +68,7 @@ Nature-Studien zu kollaborativem Programmieren:
 - Reduzierte kognitive Belastung bei komplexen Aufgaben
 - Erhöhte Motivation und Selbstwirksamkeit
 
-Meta-Analyse (Chen et al., 2025): 51 Studien mit ChatGPT zeigten große positive Effekte auf Lernleistung (Effektstärke g = 0.867), besonders bei problembasiertem Lernen.
+Meta-Analyse (Wang & Fan, 2025): 51 Studien mit ChatGPT zeigten große positive Effekte auf Lernleistung (Effektstärke g = 0.867), besonders bei problembasiertem Lernen. Der Verlag hat diese Auswertung im April 2026 zurückgezogen, als Beleg gilt sie daher nicht mehr.
 
 ## Wie KI das Gehirn beeinflusst: Die Mechanismen
 
@@ -149,7 +149,7 @@ Quellen:
 - Kosmyna, N. et al. (2025). Your Brain on ChatGPT: Accumulation of Cognitive Debt. MIT Media Lab
 - Dworak, E. et al. (2023). Cognitive ability changes over time. Northwestern University
 - Dahmani, L. & Bohbot, V. (2020). Habitual use of GPS negatively impacts spatial memory. Scientific Reports
-- Chen, X. et al. (2025). ChatGPT effectiveness meta-analysis. Nature Communications
+- Wang, J. & Fan, W. (2025). Meta-Analyse zu ChatGPT und Lernleistung. Humanities and Social Sciences Communications (im April 2026 zurückgezogen)
 - Xu, Y. et al. (2024). AI scaffolding in education. Harvard Graduate School of Education
 
 <p><a href="https://www.linkedin.com/pulse/macht-ki-uns-d%C3%BCmmer-oder-kl%C3%BCger-die-%C3%BCberraschende-antwort-david-mirga-3yhaf/" target="_blank" rel="noopener noreferrer">Diesen Artikel auf LinkedIn lesen ↗</a></p>
