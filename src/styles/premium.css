@@ -1658,6 +1658,33 @@ body {
 .formular p {
   padding: 12px 8px 4px;
 }
+.newsletter {
+  padding: clamp(8px,1.5vw,16px);
+}
+.newsletter label {
+  display: block;
+  margin: 22px 0 8px;
+  font-weight: 700;
+}
+.newsletter input[type="email"] {
+  width: 100%;
+  font: 400 1.125rem/1.4 var(--text);
+  color: var(--navy);
+  background: #fff;
+  border: 2px solid var(--schiefer);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.newsletter .falle {
+  position: absolute;
+  left: -9999px;
+}
+.newsletter .knopf {
+  margin-top: 18px;
+}
+.newsletter p {
+  padding: 18px 0 0;
+}
 .punkte {
   list-style: none;
   padding: 0;

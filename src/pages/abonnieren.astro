@@ -1,25 +1,38 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Held from '../components/Held.astro';
+
+// Brevo-Formular. Erst beim Absenden gehen Daten an Brevo, beim Öffnen der Seite nicht.
+const brevo = 'https://a57da0ee.sibforms.com/serve/MUIFAEdLZm7CA6n0YLiGS-nW3zfkQZv66-hSbgw0t4qHBwUisX0bke4SmRUGpju3duMa6EQRUV1IGcjDAzlkOex0r0I6ttjMmVGDrgM8uWazzOPHuVMlmgBiwkIvmJx52irLFFKUkxkmnsFlliwKtaLfTWPqaW0c9qaildQno5dWUYpGbg4zfOJQzNb2C1pMJ4l_dPDf0TJbuHz-tw==';
 ---
 
 <BaseLayout 
-  pageTitle="KI-Updates abonnieren | David Mirga" 
-  description="Erhalte praxisnahe KI-Tipps direkt in dein Postfach. Kein Spam, nur Mehrwert."
+  pageTitle="KI Presse News per Mail" 
+  description="Die KI Presse News per Mail: die wichtigsten KI-Nachrichten, verständlich erklärt und mit Originalquellen. Kostenlos, Abmeldung jederzeit möglich."
 >
   <Held motiv="umschlag">
-    <p class="zeile">KI im Puls</p>
-    <h1>Dein KI-Update</h1>
-    <p class="lead">Ausgewählte KI-Themen im 360°-Blick:<br><strong>kritisch, strategisch, praxisnah.</strong></p>
+    <p class="zeile">Newsletter</p>
+    <h1>KI Presse News</h1>
+    <p class="lead">Die wichtigsten KI-Nachrichten in deinem Postfach.<br><strong>Verständlich erklärt.</strong></p>
   </Held>
 <section class="anmelden">
-    <div class="formular"><iframe src="https://a57da0ee.sibforms.com/serve/MUIFAEdLZm7CA6n0YLiGS-nW3zfkQZv66-hSbgw0t4qHBwUisX0bke4SmRUGpju3duMa6EQRUV1IGcjDAzlkOex0r0I6ttjMmVGDrgM8uWazzOPHuVMlmgBiwkIvmJx52irLFFKUkxkmnsFlliwKtaLfTWPqaW0c9qaildQno5dWUYpGbg4zfOJQzNb2C1pMJ4l_dPDf0TJbuHz-tw==" height="520" title="Anmeldeformular"></iframe></div>
+    <div class="formular">
+      <form class="newsletter" action={brevo} method="post">
+        <h2>Jetzt anmelden</h2>
+        <label for="email">Deine E-Mail-Adresse</label>
+        <input id="email" name="EMAIL" type="email" autocomplete="email" required />
+        <input class="falle" name="email_address_check" type="text" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="locale" value="de" />
+        <button type="submit" class="knopf tief">Kostenlos anmelden</button>
+        <p>Danach bekommst du eine Mail. Erst wenn du darin auf „Bestätigen“ klickst, bist du angemeldet.</p>
+      </form>
+    </div>
     <div>
-    <h2>Das erwartet dich:</h2>
+    <h2>Das bekommst du:</h2>
     <ul class="punkte">
-    <li>KI-Strategien statt Hype</li>
-    <li>Updates zum AI Act</li>
-    <li>Exklusives Wissen</li></ul>
-<p>Deine Daten bleiben sicher. Kein Spam. Abmeldung jederzeit möglich.</p>
-    <p class="links"><a href="/datenschutz">Datenschutzerklärung</a></p></div></section>
+    <li>Eine Mail zu jeder neuen Ausgabe</li>
+    <li>Was eine Neuigkeit bringt und für wen</li>
+    <li>Jede Meldung mit Originalquelle</li></ul>
+<p>Abmelden kannst du dich jederzeit, in jeder Mail unten.</p>
+    <p class="links"><a href="/ki-presse-news">Aktuelle Ausgabe ansehen</a> <a href="/datenschutz#newsletter">Datenschutzerklärung</a></p></div></section>
 </BaseLayout>
