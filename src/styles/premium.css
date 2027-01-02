@@ -19,7 +19,6 @@
   margin: 0;
 }
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -833,7 +832,7 @@ body {
   width: 50%;
   padding: 64px 0 64px var(--innen);
 }
-.fest h2 {
+.fest :is(h1,h2) {
   font-size: clamp(2.6rem,5.8vw,5.2rem);
   line-height: .98;
 }
@@ -1856,6 +1855,14 @@ strong {
 }
 [id] {
   scroll-margin-top: calc(var(--site-header-height) + 12px);
+}
+#kontakt {
+  scroll-margin-top: var(--site-header-height);
+}
+.held.hell .knopf.rahmen {
+  background: none;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 2px var(--navy);
 }
 @media(max-width:1080px) {
   :root {

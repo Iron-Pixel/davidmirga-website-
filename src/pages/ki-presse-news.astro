@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import KiPresseEmbed from '../components/KiPresseEmbed.astro';
 import PresseTitel from '../components/PresseTitel.astro';
 import Held from '../components/Held.astro';
+import NewsletterAnmeldung from '../components/NewsletterAnmeldung.astro';
 
 const localPreview = import.meta.env.PUBLIC_RUHEPULS_PREVIEW === '1';
 const archive = 'https://www.caie.at/de/ki-woche';
@@ -17,7 +18,7 @@ const archive = 'https://www.caie.at/de/ki-woche';
     <h1>KI Presse News</h1>
 <p class="lead">Die wichtigsten KI-Nachrichten der Woche für Unternehmen und ihre Mitarbeiter. Verständlich erklärt, jede Meldung mit Originalquelle.</p>
     <p class="von"><strong>Redaktion: David Mirga.</strong></p>
-<p class="knoepfe"><a href="https://www.caie.at/de/ki-woche" class="knopf tief" target="_blank" rel="noopener noreferrer">Ausgabe und Archiv lesen&nbsp;<span aria-hidden="true">↗</span></a></p>
+<p class="knoepfe"><a href="#newsletter" class="knopf tief">Kostenlos per Mail bekommen</a><a href="https://www.caie.at/de/ki-woche" class="knopf rahmen" target="_blank" rel="noopener noreferrer">Ausgabe und Archiv lesen&nbsp;<span aria-hidden="true">↗</span></a></p>
   </Held>
 <section class="ausgabe">
     <div>
@@ -27,6 +28,7 @@ const archive = 'https://www.caie.at/de/ki-woche';
     <div><dt>Verständlich</dt><dd>Für Chefs <strong>und</strong> Mitarbeiter, ohne Fachchinesisch.</dd></div>
     <div><dt>Jede Woche</dt><dd>Österreich, Deutschland, Schweiz und die KI-Welt. Frühere Ausgaben findest du im Archiv.</dd></div></dl></div>
 <PresseTitel href={archive} vergleich={true} /></section>
+<NewsletterAnmeldung ausgabe={false} titel="KI Presse News der Woche per Mail" />
 {!localPreview &&
     <section class="zeitung" id="kpe-zeitung" aria-label="Ausgabe und Originalquellen">
       <KiPresseEmbed variant="zeitung" title="KI Presse News – aktuelle Ausgabe mit Archiv" />

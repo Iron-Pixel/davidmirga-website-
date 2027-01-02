@@ -1,4 +1,5 @@
 ---
+import KontaktBlock from '../components/KontaktBlock.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReelPlayer from '../components/ReelPlayer.astro';
 import PresseTitel from '../components/PresseTitel.astro';
@@ -109,8 +110,7 @@ const schema = JSON.stringify({
 ))}
 </div></section>
 
-<section class="kontaktteil" id="kontakt"><div class="fest"><img loading="lazy" decoding="async" class="szene" src="/premium/teil3.webp" alt="" width="1020" height="1320"><div><p class="zeile">KI mit Ruhepuls</p><h2>Wo steckst du gerade fest?</h2><p class="ich"><img loading="lazy" decoding="async" src="/images/david-mirga-hemd-hoch.jpg" alt="David Mirga" width="640" height="800"><span>Schreib mir auf Social Media. Ich antworte persönlich.</span></p>
-<p class="knoepfe"><a data-umami-event="LinkedIn Schluss" class="knopf" href={LINKEDIN} target="_blank" rel="noopener">Auf LinkedIn ↗</a><a data-umami-event="Instagram Schluss" class="knopf leise" href={INSTAGRAM} target="_blank" rel="noopener">Auf Instagram ↗</a></p></div></div>
+<section class="kontaktteil" id="kontakt"><KontaktBlock />
 <div class="impuls"><ReelPlayer number="11" title="Du musst nicht jedes neue KI-Tool kennen." />
 <div><p class="spruch">Jeden Werktag ein kurzer <em>KI-Impuls.</em> Ohne Hype, ohne Fachchinesisch.</p>
 <div class="karten" tabindex="0" role="group" aria-label="Fünf Karten, seitlich blättern">{wand.map((k) => <img src={`/ruhepuls/${k}.jpg`} alt="Karte „Täglicher positiver KI-Impuls“" width="480" height="600" loading="lazy" />)}</div>

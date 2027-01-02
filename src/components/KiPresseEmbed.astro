@@ -32,9 +32,11 @@ const src = `${ORIGIN}/de/ki-woche/einbetten/${variant === 'zeitung' ? '' : vari
         if (f.contentWindow !== e.source) return;
         if (d.type === 'kiwoche-height' && d.h > 0) {
           var y = window.scrollY;
+          // Liegt die Zeitung schon oberhalb, gleicht der Browser selbst aus (z. B. nach dem Sprung zu „Kontakt“).
+          var oberhalb = f.getBoundingClientRect().bottom < 0;
           f.style.height = d.h + 'px';
           // Nur zurücksetzen, wenn der Browser wirklich gesprungen ist (unterbricht sonst ein sanftes Scrollen).
-          if (window.scrollY !== y) window.scrollTo({ top: y, left: window.scrollX, behavior: 'instant' });
+          if (!oberhalb && window.scrollY !== y) window.scrollTo({ top: y, left: window.scrollX, behavior: 'instant' });
         } else if (d.type === 'kiwoche-scroll' && typeof d.y === 'number') {
           window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY + d.y - 90, behavior: 'smooth' });
         } else if (d.type === 'kiwoche-loaded') {

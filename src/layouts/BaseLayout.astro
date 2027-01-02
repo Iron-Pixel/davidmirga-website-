@@ -36,7 +36,7 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
 ---
 
 <!doctype html>
-<html lang="de-AT" class="scroll-smooth h-full">
+<html lang="de-AT" class="h-full">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -103,12 +103,12 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
           target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
           data-umami-event={external ? 'Sprechstunde Menue' : undefined}>{label}{external && <span aria-hidden="true">&nbsp;↗</span>}</a>
       ))}
-      <a class="kontakt" href="/#kontakt">Kontakt</a>
+      <a class="kontakt" href="/kontakt">Kontakt</a>
     </nav>
     <details class="schmal">
       <summary>Menü</summary>
       <nav aria-label="Handymenü">
-      {[...navigation, { href: '/#kontakt', label: 'Kontakt', external: false }].map(({ href, label, external }) => (
+      {[...navigation, { href: '/kontakt', label: 'Kontakt', external: false }].map(({ href, label, external }) => (
         <a href={href} aria-current={isActive(href) ? 'page' : undefined}
           target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
           data-umami-event={external ? 'Sprechstunde Handy-Menue' : undefined}>{label}{external && <span aria-hidden="true">&nbsp;↗</span>}</a>
@@ -127,7 +127,7 @@ const canonicalURL = Astro.props.canonical ?? (Astro.site ? new URL(Astro.url.pa
       <p>Über mich</p>
       <a href="/ueber-mich">Werdegang</a>
       <a href="/presse">Presse</a>
-      <a href="/#kontakt">Kontakt</a>
+      <a href="/kontakt">Kontakt</a>
     </nav>
     <nav aria-label="Inhalte">
       <p>Inhalte</p>
